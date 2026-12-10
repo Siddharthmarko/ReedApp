@@ -1,0 +1,102 @@
+:root {
+  --bg-canvas: #F7F6F3;
+  --surface-card: #FFFFFF;
+  --surface-subtle: #FAF9F6;
+  --surface-pill: #F1EFEA;
+  --surface-hover: #F5F3EE;
+  --border-subtle: rgba(24, 24, 27, 0.075);
+  --border-strong: rgba(24, 24, 27, 0.14);
+  --guide-line: #CFC9C0;
+  --guide-line-soft: #DCD6CD;
+  --text-primary: #18181B;
+  --text-secondary: #68635B;
+  --text-muted: #989186;
+  --brand-accent: #E56B2D;
+  --brand-accent-hover: #D45C1F;
+  --brand-accent-soft: #FCECE3;
+  --brand-accent-text: #9E4315;
+  --accent-dark: #18181B;
+  --accent-dark-hover: #2E2D32;
+  --accent-text: #FFFFFF;
+  --status-ok: #277E52;
+  --status-ok-bg: #EAF6EF;
+  --danger: #B5382B;
+  --danger-bg: #FDF1F0;
+  --danger-border: #F2CFCB;
+  --shadow-card: 0 2px 10px rgba(24, 24, 27, 0.03), 0 1px 2px rgba(24, 24, 27, 0.025);
+  --shadow-dock: 0 12px 32px rgba(24, 24, 27, 0.11), 0 2px 8px rgba(24, 24, 27, 0.05);
+  --shadow-sheet: 0 -8px 40px rgba(24, 24, 27, 0.15);
+  --shadow-drag: 0 18px 40px rgba(24, 24, 27, 0.15), 0 4px 12px rgba(24, 24, 27, 0.07);
+  --radius-card: 14px;
+  --radius-sheet: 24px;
+  --radius-pill: 999px;
+  --ease-accordion: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: "Plus Jakarta Sans", "Inter", "Segoe UI Variable", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.is-dragging {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grabbing;
+}
+
+button, input, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
