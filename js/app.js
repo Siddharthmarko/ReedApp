@@ -69,10 +69,19 @@
     });
   }
 
+  function registerServiceWorker() {
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  }
+
   function initApp() {
     modals.initResetModal();
     drag.initDragAndDrop();
     bindEvents();
+    registerServiceWorker();
     state.principles = data.loadPrinciples();
     if (state.principles.length > 0) {
       state.expandedTopicIds.add(state.principles[0].id);
