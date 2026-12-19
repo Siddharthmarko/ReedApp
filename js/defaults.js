@@ -5,6 +5,63 @@ window.PrinciplesApp = window.PrinciplesApp || {};
 
   const DEFAULT_PRINCIPLES = [
     {
+      id: "t11",
+      title: "General Principle",
+      icon: "sparkles",
+      tone: "violet",
+      subtopics: [
+        {
+          id: "s11_1",
+          title: "11.1 Scheduling",
+          items: [
+            { id: "i11_1", text: "If you do not have a schedule, plan when and how to create one." },
+            { id: "i11_1_upd", text: "Scheduling is not created yet—think about it." }
+          ]
+        },
+        {
+          id: "s11_2",
+          title: "11.2 Daily Mindset",
+          items: [
+            { id: "i11_2", text: "Take an intentional break, even when thoughts are present." },
+            { id: "i11_3", text: "Do one small good thing instead of wasting time." },
+            { id: "i11_4", text: "Discomfort event with the thought. (Meaning needs clarification.)" },
+            { id: "i11_5", text: "Be confident, disciplined, and consistent." },
+            { id: "i_mxlhpxzg_3b1f", text: "Practice slow Interest Things to do" },
+            { id: "i11_2_heart", text: "Earn the strength to ask for what your heart wants." }
+          ]
+        },
+        {
+          id: "s11_3",
+          title: "11.3 Convince Yourself",
+          items: [
+            { id: "i11_6", text: "If you feel like breaking any principle, first convince yourself not to do it." }
+          ]
+        },
+        {
+          id: "s11_4",
+          title: "11.4 Self-Awareness",
+          items: [
+            { id: "i11_7", text: "Observe your own behaviour." },
+            { id: "i11_8", text: "Try to find solutions to problems." },
+            { id: "i11_9", text: "Put those solutions into action." },
+            { id: "i11_10", text: "Stay self-aware and conscious of whatever you are doing." }
+          ]
+        },
+        {
+          id: "s11_5",
+          title: "11.5 If I Feel Bad",
+          items: [
+            { id: "i11_11", text: "If something goes wrong and your mind starts overthinking, do not use Instagram." },
+            { id: "i11_12", text: "You can play games." },
+            { id: "i11_13", text: "You can do planning." },
+            { id: "i11_14", text: "You can read." },
+            { id: "i11_15", text: "Avoid Instagram." },
+            { id: "i11_16", text: "You can eat something." }
+          ]
+        }
+      ]
+    },
+    {
       id: "t1",
       title: "Sleeping Principle",
       icon: "moon",
@@ -17,19 +74,8 @@ window.PrinciplesApp = window.PrinciplesApp || {};
             { id: "i1_1", text: "Going to sleep by 10:30 PM is ideal." },
             { id: "i1_2", text: "While falling asleep, focus on your breathing." },
             { id: "i1_3", text: "You must go to sleep by 11:00 PM." },
-            { id: "i1_4", text: "If you have to use your phone, watch only an anime episode." }
-          ]
-        },
-        {
-          id: "s1_2",
-          title: "1.2 Bigg Boss",
-          items: [
-            { id: "i1_5", text: "You can watch it during dinner, around 9:00–9:30 PM." },
-            { id: "i1_6", text: "Take a maximum of 20–30 minutes to eat." },
-            { id: "i1_7", text: "After 9:30 PM, sit down and focus on your work." },
-            { id: "i1_8", text: "You can take a 10-minute break in between." },
-            { id: "i1_9", text: "After 10:30 PM, watch Bigg Boss only if you really feel like watching it." },
-            { id: "i1_10", text: "If the episode is not finished by 11:00 PM, continue watching it the next day." }
+            { id: "i1_4", text: "If you have to use your phone, watch only an anime episode." },
+            { id: "i1_temp_break", text: "Temp break on fixed bedtime: sleep when you feel sleepy (waking up at 5:00 AM next day will handle the cycle)." }
           ]
         },
         {
@@ -38,7 +84,9 @@ window.PrinciplesApp = window.PrinciplesApp || {};
           items: [
             { id: "i1_11", text: "First, try to fall asleep again for around 1 hour. Later, reduce this waiting time to 30 minutes." },
             { id: "i1_12", text: "After that, choose something from your task list or planning list." },
-            { id: "i1_13", text: "You can read, plan, brainstorm, or work on pending tasks." }
+            { id: "i1_13", text: "You can read, plan, brainstorm, or work on pending tasks." },
+            { id: "i_mxidct8p_3qx7", text: "I think I can read book let's buy one" },
+            { id: "i1_14_work", text: "If I wake up in the middle of the night, start working directly." }
           ]
         }
       ]
@@ -54,7 +102,8 @@ window.PrinciplesApp = window.PrinciplesApp || {};
           title: "2.1 Mindful Usage",
           items: [
             { id: "i2_1", text: "Whenever you want to use Instagram, first decide what you will do immediately after using it." },
-            { id: "i2_2", text: "Avoid scrolling through Reels." }
+            { id: "i2_2", text: "Avoid scrolling through Reels." },
+            { id: "i2_3", text: "If you are using Instagram anyway, focus on stories or think about posting photos." }
           ]
         }
       ]
@@ -83,6 +132,14 @@ window.PrinciplesApp = window.PrinciplesApp || {};
             { id: "i3_6", text: "Note down the things you need to avoid." },
             { id: "i3_7", text: "If you cannot write your journal immediately because of an important and unavoidable task, complete the journal right after that task." },
             { id: "i3_8", text: "Do not use Instagram, watch videos, or play games before completing your journal." }
+          ]
+        },
+        {
+          id: "s_mxo626ir_21xe",
+          title: "3.3 Daily Routine (About Notes or Journal)",
+          items: [
+            { id: "i_mxo62ozr_gjvl", text: "Office ke issue sone se pahle tak khatam ho jaaye" },
+            { id: "i_mxo63fpj_jbby", text: "And journal bhi khatam ho jaani chahiye" }
           ]
         }
       ]
@@ -135,7 +192,8 @@ window.PrinciplesApp = window.PrinciplesApp || {};
             { id: "i5_2", text: "Decide the goals you want to achieve in the game." },
             { id: "i5_3", text: "Play the game competitively." },
             { id: "i5_4", text: "Set proper goals for your gameplay." },
-            { id: "i5_5", text: "Deciding when to set goals and plan your gameplay is still pending. You can also do this in the morning." }
+            { id: "i5_5", text: "Deciding when to set goals and plan your gameplay is still pending. You can also do this in the morning." },
+            { id: "i5_6", text: "Focus on clearing events in the game." }
           ]
         }
       ]
@@ -151,7 +209,20 @@ window.PrinciplesApp = window.PrinciplesApp || {};
           title: "6.1 Current Status",
           items: [
             { id: "i6_1", text: "There are no specific principles for watching shows right now." },
-            { id: "i6_2", text: "This is not important at the moment." }
+            { id: "i6_2", text: "This is not important at the moment." },
+            { id: "i6_3_onepiece", text: "I can watch One Piece after returning from the office and do my journaling while watching it." }
+          ]
+        },
+        {
+          id: "s1_2",
+          title: "6.2 Bigg Boss",
+          items: [
+            { id: "i1_5", text: "You can watch it during dinner, around 9:00–9:30 PM." },
+            { id: "i1_6", text: "Take a maximum of 20–30 minutes to eat." },
+            { id: "i1_7", text: "After 9:30 PM, sit down and focus on your work." },
+            { id: "i1_8", text: "You can take a 10-minute break in between." },
+            { id: "i1_9", text: "After 10:30 PM, watch Bigg Boss only if you really feel like watching it." },
+            { id: "i1_10", text: "If the episode is not finished by 11:00 PM, continue watching it the next day." }
           ]
         }
       ]
@@ -187,7 +258,8 @@ window.PrinciplesApp = window.PrinciplesApp || {};
             { id: "i8_2", text: "Start conversations in English." },
             { id: "i8_3", text: "You can also use English during the conversation." },
             { id: "i8_4", text: "Try to end conversations in English as well." },
-            { id: "i8_5", text: "Do not force yourself right now. Improve gradually." }
+            { id: "i8_5", text: "Do not force yourself right now. Improve gradually." },
+            { id: "i8_6", text: "Practice English daily—even if you just do something small or read, make sure to do it." }
           ]
         }
       ]
@@ -209,7 +281,8 @@ window.PrinciplesApp = window.PrinciplesApp || {};
             { id: "i9_5", text: "Speak only in English with Mridul." },
             { id: "i9_6", text: "Improve your English communication skills." },
             { id: "i9_7", text: "Decide which personal tasks you need to complete alongside your office work." },
-            { id: "i9_8", text: "Identify your personal tasks and make sure you complete at least the important ones." }
+            { id: "i9_8", text: "Identify your personal tasks and make sure you complete at least the important ones." },
+            { id: "i_mxihpwub_n5cp", text: "I can watch YouTube video as well side by side" }
           ]
         }
       ]
@@ -233,59 +306,6 @@ window.PrinciplesApp = window.PrinciplesApp || {};
       ]
     },
     {
-      id: "t11",
-      title: "General Principle",
-      icon: "sparkles",
-      tone: "violet",
-      subtopics: [
-        {
-          id: "s11_1",
-          title: "11.1 Scheduling",
-          items: [
-            { id: "i11_1", text: "If you do not have a schedule, plan when and how to create one." }
-          ]
-        },
-        {
-          id: "s11_2",
-          title: "11.2 Six Things",
-          items: [
-            { id: "i11_2", text: "Take an intentional break, even when thoughts are present." },
-            { id: "i11_3", text: "Do one small good thing instead of wasting time." },
-            { id: "i11_4", text: "Discomfort event with the thought. (Meaning needs clarification.)" },
-            { id: "i11_5", text: "Be confident, disciplined, and consistent." }
-          ]
-        },
-        {
-          id: "s11_3",
-          title: "11.3 Convince Yourself",
-          items: [
-            { id: "i11_6", text: "If you feel like breaking any principle, first convince yourself not to do it." }
-          ]
-        },
-        {
-          id: "s11_4",
-          title: "11.4 Self-Awareness",
-          items: [
-            { id: "i11_7", text: "Observe your own behaviour." },
-            { id: "i11_8", text: "Try to find solutions to problems." },
-            { id: "i11_9", text: "Put those solutions into action." },
-            { id: "i11_10", text: "Stay self-aware and conscious of whatever you are doing." }
-          ]
-        },
-        {
-          id: "s11_5",
-          title: "11.5 If I Feel Bad",
-          items: [
-            { id: "i11_11", text: "If something goes wrong and your mind starts overthinking, do not use Instagram." },
-            { id: "i11_12", text: "You can play games." },
-            { id: "i11_13", text: "You can do planning." },
-            { id: "i11_14", text: "You can read." },
-            { id: "i11_15", text: "Avoid Instagram." }
-          ]
-        }
-      ]
-    },
-    {
       id: "t12",
       title: "Saturday–Sunday Plan",
       icon: "sun",
@@ -299,7 +319,8 @@ window.PrinciplesApp = window.PrinciplesApp || {};
             { id: "i12_2", text: "Go running and exercise." },
             { id: "i12_3", text: "Do general planning." },
             { id: "i12_4", text: "Work." },
-            { id: "i12_5", text: "Decide the remaining schedule later." }
+            { id: "i12_5", text: "Decide the remaining schedule later." },
+            { id: "i12_7_shwetabh", text: "Watch Shwetabh's course videos." }
           ]
         },
         {
@@ -325,8 +346,49 @@ window.PrinciplesApp = window.PrinciplesApp || {};
             { id: "i13_2", text: "Decide when to plan your gameplay." },
             { id: "i13_3", text: "Define the six important things." },
             { id: "i13_4", text: "Create the remaining Saturday–Sunday schedule." },
-            { id: "i13_5", text: "Organize the daily schedule properly." }
+            { id: "i13_5", text: "Organize the daily schedule properly." },
+            { id: "i13_6_sched", text: "Create a dedicated scheduling section to write the schedule and link these principles there as well." }
           ]
+        },
+        {
+          id: "s_mxshw5cr_jhdh",
+          title: "Reel use krne ka principle",
+          items: []
+        },
+        {
+          id: "s_mxshwf3k_ifse",
+          title: "Shaant baithne ka principle",
+          items: []
+        },
+        {
+          id: "s_mxsidzr0_m4tz",
+          title: "Linear ke sab ke ese rules expectations banaye ja sakte hai jo ki yaad rahenge",
+          items: []
+        },
+        {
+          id: "s_mxuj7ikn_jr6c",
+          title: "Earn The strength to ask for what your heart wants",
+          items: []
+        }
+      ]
+    },
+    {
+      id: "t_mxo6psip_jtu6",
+      title: "When messed up Displine",
+      icon: "bookmark",
+      tone: "amber",
+      subtopics: [
+        {
+          id: "s_mxo6qrkq_aemp",
+          title: "Comback with hardwork do extra work intense whenever you do",
+          items: [
+            { id: "i_mxo6re4q_avnd", text: "Need to complete and move further am" }
+          ]
+        },
+        {
+          id: "s_mxo6sauj_bek0",
+          title: "Sabse important hai usko plan and adjust Krna kuki delay yo hota hi hai par agar koi next step nhi hai to peeche rah jata hai kaam",
+          items: []
         }
       ]
     }
