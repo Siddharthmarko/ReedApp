@@ -65,8 +65,49 @@
     dom.statsText.textContent = `${ui.pluralize(totalSubtopics, "subtopic", "subtopics")} • ${ui.pluralize(totalItems, "principle", "principles")}`;
 
     const allOpen = totalTopics > 0 && openCount === totalTopics;
-    dom.toggleAllText.textContent = allOpen ? "Collapse All" : "Expand All";
+    const toggleLabel = allOpen ? "Collapse All" : "Expand All";
+    dom.toggleAllText.textContent = toggleLabel;
     dom.toggleAllBtn.setAttribute("aria-pressed", String(allOpen));
+    dom.toggleAllBtn.setAttribute("title", toggleLabel);
+
+    updateReorderChrome();
+  }
+
+  const REORDER_LABELS = {
+    topic: "Reordering topics — drag handles",
+    subtopic: "Reordering subtopics — drag handles",
+    item: "Reordering principles — drag handles"
+  };
+
+  function updateReorderChrome() {
+    const isSearching = state.searchQuery.trim().length > 0;
+    const activeMode = !isSearching ? state.reorderMode : null;
+    const popoverOpen = dom.reorderPopover && !dom.reorderPopover.hidden;
+
+    if (dom.reorderMenuBtn) {
+      dom.reorderMenuBtn.classList.toggle("is-active", Boolean(state.reorderMode) || popoverOpen);
+    }
+
+    if (dom.reorderBanner && dom.reorderBannerText) {
+      if (activeMode && REORDER_LABELS[activeMode]) {
+        dom.reorderBanner.hidden = false;
+        dom.reorderBannerText.textContent = REORDER_LABELS[activeMode];
+      } else {
+        dom.reorderBanner.hidden = true;
+      }
+    }
+
+    if (dom.bottomHint) {
+      if (activeMode === "topic") {
+        dom.bottomHint.textContent = "Drag handles to reorder topics";
+      } else if (activeMode === "subtopic") {
+        dom.bottomHint.textContent = "Drag handles to reorder subtopics";
+      } else if (activeMode === "item") {
+        dom.bottomHint.textContent = "Drag handles to reorder principles";
+      } else {
+        dom.bottomHint.textContent = "Tap to edit • Use pencil to reorder";
+      }
+    }
   }
 
   function createDragHandle(type, label) {
@@ -106,13 +147,22 @@
     dom.topicsContainer.appendChild(emptyCard);
   }
 
-  function renderSubtopic(topic, sub, query) {
+  function renderSubtopic(topic, sub, query, activeReorderMode) {
     const subBlock = document.createElement("div");
     subBlock.className = "subtopic-block";
+    subBlock.dataset.topicId = topic.id;
+    subBlock.dataset.subtopicId = sub.id;
 
     const node = document.createElement("span");
     node.className = "subtopic-node";
     node.setAttribute("aria-hidden", "true");
+
+    const subHeaderWrap = document.createElement("div");
+    subHeaderWrap.className = "subtopic-header-wrap";
+
+    if (activeReorderMode === "subtopic" && topic.subtopics.length > 1) {
+      subHeaderWrap.appendChild(createDragHandle("subtopic", `Reorder subtopic ${sub.title}`));
+    }
 
     const subRow = document.createElement("button");
     subRow.type = "button";
@@ -138,14 +188,26 @@
     subRow.append(subTitle, subRight);
     subRow.addEventListener("click", () => App.sheets.openSubtopicSheet(topic.id, sub.id));
 
-    subBlock.append(node, subRow);
+    subHeaderWrap.appendChild(subRow);
+    subBlock.append(node, subHeaderWrap);
 
     if (sub.items.length > 0) {
       const itemsList = document.createElement("ul");
       itemsList.className = "items-list";
+      itemsList.dataset.topicId = topic.id;
+      itemsList.dataset.subtopicId = sub.id;
 
       sub.items.forEach((item) => {
         const li = document.createElement("li");
+        li.className = "leaf-item-row";
+        li.dataset.topicId = topic.id;
+        li.dataset.subtopicId = sub.id;
+        li.dataset.itemId = item.id;
+
+        if (activeReorderMode === "item" && sub.items.length > 1) {
+          li.appendChild(createDragHandle("item", `Reorder principle: ${item.text}`));
+        }
+
         const itemBtn = document.createElement("button");
         itemBtn.type = "button";
         itemBtn.className = "leaf-item-btn";
@@ -195,6 +257,7 @@
 
     const q = state.searchQuery.trim();
     const isSearching = q.length > 0;
+    const activeReorderMode = !isSearching ? state.reorderMode : null;
     const filtered = getFilteredTopics();
 
     if (state.principles.length === 0) {
@@ -238,7 +301,7 @@
       topicItem.className = "topic-item";
       topicItem.dataset.topicId = topic.id;
 
-      if (!isSearching) {
+      if (activeReorderMode === "topic" && state.principles.length > 1) {
         topicItem.appendChild(createDragHandle("topic", `Reorder topic ${displayTitle}`));
       }
 
@@ -337,8 +400,9 @@
       } else {
         const subtopicsList = document.createElement("div");
         subtopicsList.className = "subtopics-list";
+        subtopicsList.dataset.topicId = topic.id;
         topic.subtopics.forEach((sub) => {
-          subtopicsList.appendChild(renderSubtopic(topic, sub, q));
+          subtopicsList.appendChild(renderSubtopic(topic, sub, q, activeReorderMode));
         });
         bodyContent.appendChild(subtopicsList);
       }
@@ -353,6 +417,7 @@
 
   App.accordion = {
     updateSummaryAndToggle,
+    updateReorderChrome,
     render
   };
 })(window.PrinciplesApp);

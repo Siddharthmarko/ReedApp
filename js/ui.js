@@ -8,16 +8,24 @@
     principles: [],
     expandedTopicIds: new Set(),
     searchQuery: "",
+    reorderMode: null, // null | "topic" | "subtopic" | "item"
     activeSheetContext: null,
     resetStep: 0
   };
 
   const dom = {
     topicsContainer: document.getElementById("topicsContainer"),
+    stickyToolbar: document.getElementById("stickyToolbar"),
     searchInput: document.getElementById("searchInput"),
     searchClearBtn: document.getElementById("searchClearBtn"),
     toggleAllBtn: document.getElementById("toggleAllBtn"),
     toggleAllText: document.getElementById("toggleAllText"),
+    reorderMenuBtn: document.getElementById("reorderMenuBtn"),
+    reorderPopover: document.getElementById("reorderPopover"),
+    reorderBanner: document.getElementById("reorderBanner"),
+    reorderBannerText: document.getElementById("reorderBannerText"),
+    reorderDoneBtn: document.getElementById("reorderDoneBtn"),
+    bottomHint: document.getElementById("bottomHint"),
     overviewPill: document.getElementById("overviewPill"),
     statsText: document.getElementById("statsText"),
     overviewRingProgress: document.getElementById("overviewRingProgress"),
