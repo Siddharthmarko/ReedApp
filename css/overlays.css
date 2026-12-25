@@ -8,6 +8,7 @@
   -webkit-backdrop-filter: blur(4px);
   opacity: 0;
   pointer-events: none;
+  overscroll-behavior: contain;
   transition: opacity 220ms ease;
   display: flex;
   align-items: flex-end;
@@ -26,15 +27,18 @@
   border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   border-top: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-sheet);
-  padding: 10px 20px calc(24px + env(safe-area-inset-bottom));
-  transform: translateY(100%);
+  padding: 10px max(20px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  transform: translate3d(0, 100%, 0);
+  will-change: transform;
   transition: transform var(--ease-ui);
   max-height: 88dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .overlay-backdrop.is-visible .bottom-sheet {
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
 .sheet-handle {
@@ -87,12 +91,16 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: background-color 150ms ease, color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease, transform 110ms ease;
 }
 
 .sheet-close-btn:hover {
   background: var(--surface-pill);
   color: var(--text-primary);
+}
+
+.sheet-close-btn:active {
+  transform: scale(0.92);
 }
 
 .sheet-menu {
@@ -123,7 +131,7 @@
 }
 
 .sheet-action-btn:active {
-  transform: scale(0.99);
+  transform: scale(0.97);
 }
 
 .sheet-action-btn.is-danger {
@@ -258,6 +266,10 @@
   transform: scale(1.08);
 }
 
+.tone-swatch-btn:active {
+  transform: scale(0.93);
+}
+
 .tone-swatch-btn.is-selected {
   border-color: var(--text-primary);
   transform: scale(1.1);
@@ -292,11 +304,15 @@
   color: var(--text-primary);
   font-size: 0.875rem;
   font-weight: 600;
-  transition: background-color 150ms ease;
+  transition: background-color 150ms ease, transform 110ms ease;
 }
 
 .btn-secondary:hover {
   background: var(--border-subtle);
+}
+
+.btn-secondary:active {
+  transform: scale(0.97);
 }
 
 .btn-save {
@@ -333,6 +349,10 @@
   filter: brightness(0.93);
 }
 
+.btn-danger-solid:active {
+  transform: scale(0.97);
+}
+
 .confirm-box {
   padding: 14px 16px;
   border-radius: 16px;
@@ -353,11 +373,12 @@
   -webkit-backdrop-filter: blur(5px);
   opacity: 0;
   pointer-events: none;
+  overscroll-behavior: contain;
   transition: opacity 200ms ease;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
 }
 
 .modal-backdrop.is-visible {
@@ -374,6 +395,7 @@
   padding: 22px;
   box-shadow: 0 20px 48px rgba(26, 26, 26, 0.22);
   transform: scale(0.95);
+  will-change: transform;
   transition: transform var(--ease-ui);
 }
 
@@ -411,7 +433,8 @@
   position: fixed;
   top: calc(16px + env(safe-area-inset-top));
   left: 50%;
-  transform: translate(-50%, -18px);
+  transform: translate3d(-50%, -18px, 0);
+  will-change: transform, opacity;
   z-index: 90;
   padding: 10px 16px;
   border-radius: var(--radius-pill);
@@ -431,5 +454,5 @@
 
 .toast.is-visible {
   opacity: 1;
-  transform: translate(-50%, 0);
+  transform: translate3d(-50%, 0, 0);
 }

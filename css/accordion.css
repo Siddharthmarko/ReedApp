@@ -48,7 +48,7 @@
   flex-shrink: 0;
   cursor: grab;
   touch-action: none;
-  transition: color 150ms ease, background-color 150ms ease;
+  transition: color 150ms ease, background-color 150ms ease, transform 110ms ease;
 }
 
 .drag-handle:hover {
@@ -60,6 +60,7 @@
   cursor: grabbing;
   color: var(--brand-accent);
   background: var(--brand-accent-soft);
+  transform: scale(0.94);
 }
 
 .topic-drag-handle {
@@ -93,6 +94,11 @@
   gap: 11px;
   text-align: left;
   padding: 0;
+  transition: transform 110ms ease, opacity 110ms ease;
+}
+
+.topic-toggle-area:active {
+  transform: scale(0.985);
 }
 
 .topic-icon-tile {
@@ -182,6 +188,10 @@
   color: var(--text-primary);
 }
 
+.chevron-btn:active {
+  transform: scale(0.92);
+}
+
 .topic-card.is-open .chevron-btn {
   transform: rotate(180deg);
   background: var(--brand-accent-soft);
@@ -189,30 +199,39 @@
   color: var(--brand-accent);
 }
 
-/* Smooth Accordion Collapse */
+.topic-card.is-open .chevron-btn:active {
+  transform: rotate(180deg) scale(0.92);
+}
+
+/* Smooth GPU-Composited Accordion Reveal (no layout-thrashing height/grid transitions) */
 .topic-body-collapse {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--ease-accordion);
+  display: none;
 }
 
 .topic-card.is-open .topic-body-collapse {
-  grid-template-rows: 1fr;
-}
-
-.topic-body-inner {
-  overflow: hidden;
+  display: block;
 }
 
 .topic-body-content {
   padding: 4px 16px 18px 18px;
   border-top: 1px solid #F1EDE7;
-  opacity: 0;
-  transition: opacity 200ms ease;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
-.topic-card.is-open .topic-body-content {
-  opacity: 1;
+.topic-card.is-just-opened .topic-body-content {
+  animation: accordion-content-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes accordion-content-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 /* Layer 2: Subtopics with delicate vertical dotted guide line & node */
@@ -272,12 +291,16 @@
   padding: 6px 8px 6px 8px;
   border-radius: 12px;
   text-align: left;
-  transition: background-color 150ms ease;
+  transition: background-color 150ms ease, transform 110ms ease;
 }
 
 .subtopic-row:hover,
 .subtopic-row:active {
   background: var(--surface-hover);
+}
+
+.subtopic-row:active {
+  transform: scale(0.985);
 }
 
 .subtopic-title {
@@ -342,7 +365,7 @@
 
 .leaf-item-btn:active {
   background: var(--surface-pill);
-  transform: scale(0.995);
+  transform: scale(0.98);
 }
 
 .leaf-content {
@@ -393,7 +416,6 @@
   background: rgba(229, 107, 45, 0.06);
   box-sizing: border-box;
   flex-shrink: 0;
-  transition: height 120ms ease;
 }
 
 .drag-placeholder.is-topic {
@@ -414,7 +436,8 @@
   z-index: 100;
   pointer-events: none;
   margin: 0;
-  transform: scale(1.015);
+  transform: translate3d(0, 0, 0) scale(1.015);
+  will-change: transform;
   opacity: 0.96;
   list-style: none;
 }
@@ -466,13 +489,17 @@
   font-size: 0.78rem;
   font-weight: 550;
   color: var(--text-secondary);
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 110ms ease;
 }
 
 .inline-empty-btn:hover {
   background: var(--surface-pill);
   color: var(--text-primary);
   border-color: var(--text-muted);
+}
+
+.inline-empty-btn:active {
+  transform: scale(0.97);
 }
 
 .empty-state-card {

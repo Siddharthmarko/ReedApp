@@ -12,6 +12,7 @@
   ];
 
   function showSheet(badge, title, renderBodyFn) {
+    const wasVisible = dom.sheetBackdrop.classList.contains("is-visible");
     dom.sheetBadge.textContent = badge;
     dom.sheetTitle.textContent = title;
     dom.sheetBody.innerHTML = "";
@@ -19,13 +20,20 @@
     dom.sheetBackdrop.classList.add("is-visible");
     dom.sheetBackdrop.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    if (!wasVisible && App.history) {
+      App.history.push("bottom-sheet", closeSheet);
+    }
   }
 
   function closeSheet() {
+    if (!dom.sheetBackdrop.classList.contains("is-visible")) return;
     dom.sheetBackdrop.classList.remove("is-visible");
     dom.sheetBackdrop.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     state.activeSheetContext = null;
+    if (App.history) {
+      App.history.pop("bottom-sheet");
+    }
   }
 
   function buildActionButton(label, iconPaths, isDanger, onClick) {

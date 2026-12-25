@@ -27,6 +27,7 @@
   }
 
   function openResetModal() {
+    const wasVisible = dom.resetModalBackdrop.classList.contains("is-visible");
     state.resetStep = 1;
     dom.resetStepPill.textContent = "Confirmation 1 of 2";
     dom.resetModalTitle.textContent = "Reset to Defaults?";
@@ -36,13 +37,20 @@
     dom.resetModalBackdrop.classList.add("is-visible");
     dom.resetModalBackdrop.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    if (!wasVisible && App.history) {
+      App.history.push("reset-modal", closeResetModal);
+    }
   }
 
   function closeResetModal() {
+    if (!dom.resetModalBackdrop.classList.contains("is-visible")) return;
     dom.resetModalBackdrop.classList.remove("is-visible");
     dom.resetModalBackdrop.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     state.resetStep = 0;
+    if (App.history) {
+      App.history.pop("reset-modal");
+    }
   }
 
   function initResetModal() {

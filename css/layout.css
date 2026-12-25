@@ -8,7 +8,7 @@
 
 /* Spacious Editorial Header */
 .page-header {
-  padding: calc(18px + env(safe-area-inset-top)) 16px 6px;
+  padding: calc(18px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left));
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -209,7 +209,7 @@
   position: sticky;
   top: 0;
   z-index: 30;
-  padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+  padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
   background: rgba(247, 246, 243, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -322,11 +322,15 @@
   border-radius: 11px;
   text-align: left;
   color: var(--text-primary);
-  transition: background-color 140ms ease, color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease, transform 110ms ease;
 }
 
 .reorder-option-btn:hover:not(:disabled) {
   background: var(--surface-hover);
+}
+
+.reorder-option-btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .reorder-option-btn.is-selected {
@@ -524,7 +528,7 @@
   background: var(--surface-pill);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 150ms ease, background-color 150ms ease;
+  transition: opacity 150ms ease, background-color 150ms ease, transform 110ms ease;
 }
 
 .search-clear.visible {
@@ -537,9 +541,13 @@
   color: var(--text-primary);
 }
 
+.search-clear:active {
+  transform: scale(0.9);
+}
+
 /* Main Content */
 .main-content {
-  padding: 8px 16px 20px;
+  padding: 8px max(16px, env(safe-area-inset-right)) 20px max(16px, env(safe-area-inset-left));
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -620,7 +628,7 @@
 }
 
 .utility-btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .utility-btn.is-danger {
@@ -643,7 +651,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 0 16px calc(10px + env(safe-area-inset-bottom));
+  padding: 0 max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   background: linear-gradient(to top, rgba(247, 246, 243, 0.96) 55%, rgba(247, 246, 243, 0));
 }
 
@@ -707,9 +715,19 @@
   transition: background-color 150ms ease, transform 120ms ease;
 }
 
-@media (max-width: 360px) {
+@media (max-width: 380px) {
+  .dock-nav-group {
+    gap: 2px;
+  }
+
+  .dock-icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+
   .dock-new-topic-btn {
-    padding: 0 14px;
+    height: 38px;
+    padding: 0 13px;
     font-size: 0.8125rem;
   }
 }

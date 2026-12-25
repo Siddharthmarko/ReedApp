@@ -1,4 +1,4 @@
-const CACHE_NAME = "my-principles-v2";
+const CACHE_NAME = "my-principles-v4";
 
 const PRECACHE_URLS = [
   "./",
@@ -8,6 +8,7 @@ const PRECACHE_URLS = [
   "./css/layout.css",
   "./css/accordion.css",
   "./css/overlays.css",
+  "./css/reader.css",
   "./js/defaults.js",
   "./js/data.js",
   "./js/icons.js",
@@ -17,6 +18,7 @@ const PRECACHE_URLS = [
   "./js/sheets.js",
   "./js/modals.js",
   "./js/app.js",
+  "./js/reader.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-192.png",
@@ -55,15 +57,22 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
+      caches.match("./index.html").then((cached) => {
+        const networkFetch = fetch(request).then((response) => {
           if (response.ok) {
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
           }
           return response;
-        })
-        .catch(() => caches.match("./index.html"))
+        });
+
+        if (cached) {
+          event.waitUntil(networkFetch.catch(() => {}));
+          return cached;
+        }
+
+        return networkFetch.catch(() => caches.match("./index.html"));
+      })
     );
     return;
   }
@@ -83,7 +92,7 @@ self.addEventListener("fetch", (event) => {
         return cached;
       }
 
-      return networkFetch;
+      return networkFetch.catch(() => cached);
     })
   );
 });

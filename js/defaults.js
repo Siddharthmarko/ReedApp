@@ -22,12 +22,15 @@ window.PrinciplesApp = window.PrinciplesApp || {};
           id: "s11_2",
           title: "11.2 Daily Mindset",
           items: [
+            { id: "i_mxy39rzh_6jjs", text: "Need to push for habits because ye itne samay mai ban chuki hai" },
+            { id: "i_mxy3ax4t_aj5u", text: "And jagah ka environment ka bhi impact hai isi environment mai other work aya alag tareeke se work karne ka habit banana hoga" },
             { id: "i11_2", text: "Take an intentional break, even when thoughts are present." },
             { id: "i11_3", text: "Do one small good thing instead of wasting time." },
             { id: "i11_4", text: "Discomfort event with the thought. (Meaning needs clarification.)" },
             { id: "i11_5", text: "Be confident, disciplined, and consistent." },
             { id: "i_mxlhpxzg_3b1f", text: "Practice slow Interest Things to do" },
-            { id: "i11_2_heart", text: "Earn the strength to ask for what your heart wants." }
+            { id: "i11_2_heart", text: "Earn the strength to ask for what your heart wants." },
+            { id: "i_mxy4ul5i_hf15", text: "Think about the task done" }
           ]
         },
         {
@@ -71,22 +74,22 @@ window.PrinciplesApp = window.PrinciplesApp || {};
           id: "s1_1",
           title: "1.1 Core Sleep Rules",
           items: [
+            { id: "i1_temp_break", text: "Temp break on fixed bedtime: sleep when you feel sleepy (waking up at 5:00 AM next day will handle the cycle)." },
             { id: "i1_1", text: "Going to sleep by 10:30 PM is ideal." },
             { id: "i1_2", text: "While falling asleep, focus on your breathing." },
             { id: "i1_3", text: "You must go to sleep by 11:00 PM." },
-            { id: "i1_4", text: "If you have to use your phone, watch only an anime episode." },
-            { id: "i1_temp_break", text: "Temp break on fixed bedtime: sleep when you feel sleepy (waking up at 5:00 AM next day will handle the cycle)." }
+            { id: "i1_4", text: "If you have to use your phone, watch only an anime episode." }
           ]
         },
         {
           id: "s1_3",
           title: "1.3 If I Wake Up in the Middle of the Night",
           items: [
+            { id: "i1_14_work", text: "If I wake up in the middle of the night, start working directly." },
             { id: "i1_11", text: "First, try to fall asleep again for around 1 hour. Later, reduce this waiting time to 30 minutes." },
             { id: "i1_12", text: "After that, choose something from your task list or planning list." },
             { id: "i1_13", text: "You can read, plan, brainstorm, or work on pending tasks." },
-            { id: "i_mxidct8p_3qx7", text: "I think I can read book let's buy one" },
-            { id: "i1_14_work", text: "If I wake up in the middle of the night, start working directly." }
+            { id: "i_mxidct8p_3qx7", text: "I think I can read book let's buy one" }
           ]
         }
       ]
@@ -97,6 +100,11 @@ window.PrinciplesApp = window.PrinciplesApp || {};
       icon: "smartphone",
       tone: "rose",
       subtopics: [
+        {
+          id: "s_my1xxjub_257w",
+          title: "Uninstalled Insta",
+          items: []
+        },
         {
           id: "s2_1",
           title: "2.1 Mindful Usage",
@@ -131,7 +139,7 @@ window.PrinciplesApp = window.PrinciplesApp || {};
             { id: "i3_5", text: "Analyze how much time you used productively and how much time you wasted." },
             { id: "i3_6", text: "Note down the things you need to avoid." },
             { id: "i3_7", text: "If you cannot write your journal immediately because of an important and unavoidable task, complete the journal right after that task." },
-            { id: "i3_8", text: "Do not use Instagram, watch videos, or play games before completing your journal." }
+            { id: "i3_8", text: "Do not use Instagram, watch videos, or play games before completing your journal. If needed" }
           ]
         },
         {
@@ -208,21 +216,10 @@ window.PrinciplesApp = window.PrinciplesApp || {};
           id: "s6_1",
           title: "6.1 Current Status",
           items: [
+            { id: "i_mxy3vo0e_bsr3", text: "Start the show instead of watching trash" },
             { id: "i6_1", text: "There are no specific principles for watching shows right now." },
             { id: "i6_2", text: "This is not important at the moment." },
             { id: "i6_3_onepiece", text: "I can watch One Piece after returning from the office and do my journaling while watching it." }
-          ]
-        },
-        {
-          id: "s1_2",
-          title: "6.2 Bigg Boss",
-          items: [
-            { id: "i1_5", text: "You can watch it during dinner, around 9:00–9:30 PM." },
-            { id: "i1_6", text: "Take a maximum of 20–30 minutes to eat." },
-            { id: "i1_7", text: "After 9:30 PM, sit down and focus on your work." },
-            { id: "i1_8", text: "You can take a 10-minute break in between." },
-            { id: "i1_9", text: "After 10:30 PM, watch Bigg Boss only if you really feel like watching it." },
-            { id: "i1_10", text: "If the episode is not finished by 11:00 PM, continue watching it the next day." }
           ]
         }
       ]
@@ -254,6 +251,7 @@ window.PrinciplesApp = window.PrinciplesApp || {};
           id: "s8_1",
           title: "8.1 Speaking Practice",
           items: [
+            { id: "i_mxy3zohy_kz3h", text: "I have decided to daily English reading boost me" },
             { id: "i8_1", text: "Whenever you are about to speak in Hindi, pause and try switching to English." },
             { id: "i8_2", text: "Start conversations in English." },
             { id: "i8_3", text: "You can also use English during the conversation." },
@@ -315,6 +313,7 @@ window.PrinciplesApp = window.PrinciplesApp || {};
           id: "s12_1",
           title: "12.1 Weekend Routine",
           items: [
+            { id: "i_my1xzmgo_d871", text: "See principle notes" },
             { id: "i12_1", text: "Wake up at 4:00 or 5:00 AM." },
             { id: "i12_2", text: "Go running and exercise." },
             { id: "i12_3", text: "Do general planning." },
@@ -329,46 +328,6 @@ window.PrinciplesApp = window.PrinciplesApp || {};
           items: [
             { id: "i12_6", text: "Sleep timings can be flexible on weekends. If needed, you can also sleep around noon." }
           ]
-        }
-      ]
-    },
-    {
-      id: "t13",
-      title: "Pending Planning",
-      icon: "bookmark",
-      tone: "peach",
-      subtopics: [
-        {
-          id: "s13_1",
-          title: "13.1 Items to Finalize",
-          items: [
-            { id: "i13_1", text: "Decide the goals for the game." },
-            { id: "i13_2", text: "Decide when to plan your gameplay." },
-            { id: "i13_3", text: "Define the six important things." },
-            { id: "i13_4", text: "Create the remaining Saturday–Sunday schedule." },
-            { id: "i13_5", text: "Organize the daily schedule properly." },
-            { id: "i13_6_sched", text: "Create a dedicated scheduling section to write the schedule and link these principles there as well." }
-          ]
-        },
-        {
-          id: "s_mxshw5cr_jhdh",
-          title: "Reel use krne ka principle",
-          items: []
-        },
-        {
-          id: "s_mxshwf3k_ifse",
-          title: "Shaant baithne ka principle",
-          items: []
-        },
-        {
-          id: "s_mxsidzr0_m4tz",
-          title: "Linear ke sab ke ese rules expectations banaye ja sakte hai jo ki yaad rahenge",
-          items: []
-        },
-        {
-          id: "s_mxuj7ikn_jr6c",
-          title: "Earn The strength to ask for what your heart wants",
-          items: []
         }
       ]
     },
@@ -388,6 +347,35 @@ window.PrinciplesApp = window.PrinciplesApp || {};
         {
           id: "s_mxo6sauj_bek0",
           title: "Sabse important hai usko plan and adjust Krna kuki delay yo hota hi hai par agar koi next step nhi hai to peeche rah jata hai kaam",
+          items: []
+        }
+      ]
+    },
+    {
+      id: "t13",
+      title: "Pending Planning",
+      icon: "bookmark",
+      tone: "peach",
+      subtopics: [
+        {
+          id: "s13_1",
+          title: "13.1 Items to Finalize",
+          items: [
+            { id: "i13_1", text: "Decide the goals for the game." },
+            { id: "i13_2", text: "Decide when to plan your gameplay." },
+            { id: "i13_4", text: "Create the remaining Saturday–Sunday schedule." },
+            { id: "i13_5", text: "Organize the daily schedule properly." },
+            { id: "i13_6_sched", text: "Create a dedicated scheduling section to write the schedule and link these principles there as well." }
+          ]
+        },
+        {
+          id: "s_mxshwf3k_ifse",
+          title: "Shaant baithne ka principle",
+          items: []
+        },
+        {
+          id: "s_mxsidzr0_m4tz",
+          title: "Linear ke sab ke ese rules expectations banaye ja sakte hai jo ki yaad rahenge",
           items: []
         }
       ]

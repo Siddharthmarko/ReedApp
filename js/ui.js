@@ -168,9 +168,128 @@
     ], size, 2);
   }
 
+  function setThemeColor(color) {
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "theme-color");
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute("content", color);
+  }
+
+  // Centralized overlay history stack for Android back gesture / button support
+  const overlayHistory = (() => {
+    const canUseHistory = typeof window !== "undefined" && window.history && typeof window.history.pushState === "function";
+    const overlayStack = [];
+    const deferredPushes = [];
+    let ignorePopCount = 0;
+    let handlingPopState = false;
+    let flushTimer = null;
+
+    function isKnown(id) {
+      return (
+        overlayStack.some((entry) => entry.id === id) ||
+        deferredPushes.some((entry) => entry.id === id)
+      );
+    }
+
+    function pushNow(entry) {
+      if (overlayStack.some((item) => item.id === entry.id)) return;
+      overlayStack.push(entry);
+      if (canUseHistory) {
+        try {
+          window.history.pushState({ reedOverlay: entry.id, depth: overlayStack.length }, "");
+        } catch (err) {
+          // Ignore restricted history environments (e.g. sandboxed frames)
+        }
+      }
+    }
+
+    function flushDeferred() {
+      if (flushTimer) {
+        clearTimeout(flushTimer);
+        flushTimer = null;
+      }
+      while (deferredPushes.length > 0) {
+        pushNow(deferredPushes.shift());
+      }
+    }
+
+    function push(id, onBackClose) {
+      if (!id || isKnown(id)) return;
+      const entry = { id, onBackClose };
+      if (ignorePopCount > 0) {
+        deferredPushes.push(entry);
+        clearTimeout(flushTimer);
+        flushTimer = setTimeout(() => {
+          ignorePopCount = 0;
+          flushDeferred();
+        }, 250);
+        return;
+      }
+      pushNow(entry);
+    }
+
+    function pop(id) {
+      if (!id) return;
+
+      const deferredIdx = deferredPushes.findIndex((entry) => entry.id === id);
+      if (deferredIdx !== -1) {
+        deferredPushes.splice(deferredIdx, 1);
+        return;
+      }
+
+      const idx = overlayStack.findIndex((entry) => entry.id === id);
+      if (idx === -1) return;
+
+      const removeCount = overlayStack.length - idx;
+      overlayStack.splice(idx, removeCount);
+
+      if (handlingPopState || !canUseHistory) return;
+
+      ignorePopCount += 1;
+      try {
+        if (removeCount === 1) {
+          window.history.back();
+        } else {
+          window.history.go(-removeCount);
+        }
+      } catch (err) {
+        ignorePopCount = Math.max(0, ignorePopCount - 1);
+      }
+    }
+
+    if (canUseHistory) {
+      window.addEventListener("popstate", () => {
+        if (ignorePopCount > 0) {
+          ignorePopCount -= 1;
+          if (ignorePopCount === 0) {
+            flushDeferred();
+          }
+          return;
+        }
+
+        if (overlayStack.length === 0) return;
+        const top = overlayStack.pop();
+        handlingPopState = true;
+        try {
+          if (typeof top.onBackClose === "function") {
+            top.onBackClose();
+          }
+        } finally {
+          handlingPopState = false;
+        }
+      });
+    }
+
+    return { push, pop };
+  })();
+
   App.state = state;
   App.dom = dom;
   App.persistPrinciples = persistPrinciples;
+  App.history = overlayHistory;
   App.ui = {
     pluralize,
     flashSavedIndicator,
@@ -178,6 +297,7 @@
     appendHighlightedText,
     createSvgIcon,
     createDotsIcon,
-    createGripIcon
+    createGripIcon,
+    setThemeColor
   };
 })(window.PrinciplesApp);

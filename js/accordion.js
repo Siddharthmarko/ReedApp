@@ -362,14 +362,19 @@
       const handleToggle = () => {
         if (state.expandedTopicIds.has(topic.id)) {
           state.expandedTopicIds.delete(topic.id);
-          card.classList.remove("is-open");
+          card.classList.remove("is-open", "is-just-opened");
           toggleArea.setAttribute("aria-expanded", "false");
           chevronBtn.setAttribute("aria-label", `Expand ${displayTitle}`);
         } else {
           state.expandedTopicIds.add(topic.id);
-          card.classList.add("is-open");
+          card.classList.add("is-open", "is-just-opened");
           toggleArea.setAttribute("aria-expanded", "true");
           chevronBtn.setAttribute("aria-label", `Collapse ${displayTitle}`);
+          bodyContent.addEventListener(
+            "animationend",
+            () => card.classList.remove("is-just-opened"),
+            { once: true }
+          );
         }
         updateSummaryAndToggle();
       };

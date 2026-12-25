@@ -223,8 +223,7 @@
     activeDrag.lastClientX = e.clientX;
     activeDrag.lastClientY = e.clientY;
 
-    activeDrag.ghost.style.top = `${activeDrag.rect.top + dy}px`;
-    activeDrag.ghost.style.left = `${activeDrag.rect.left + dx * 0.14}px`;
+    activeDrag.ghost.style.transform = `translate3d(${dx * 0.14}px, ${dy}px, 0) scale(1.015)`;
 
     updatePlaceholderPosition(e.clientY);
   }

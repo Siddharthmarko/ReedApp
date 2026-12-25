@@ -31,10 +31,13 @@
   }
 
   function closeReorderPopover() {
-    if (!dom.reorderPopover || !dom.reorderMenuBtn) return;
+    if (!dom.reorderPopover || !dom.reorderMenuBtn || !isReorderPopoverOpen()) return;
     dom.reorderPopover.hidden = true;
     dom.reorderMenuBtn.setAttribute("aria-expanded", "false");
     accordion.updateReorderChrome();
+    if (App.history) {
+      App.history.pop("reorder-popover");
+    }
   }
 
   function setReorderMode(mode) {
@@ -184,6 +187,9 @@
       dom.reorderPopover.hidden = false;
       dom.reorderMenuBtn.setAttribute("aria-expanded", "true");
       accordion.updateReorderChrome();
+      if (App.history) {
+        App.history.push("reorder-popover", closeReorderPopover);
+      }
     }
   }
 
@@ -285,6 +291,9 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        if (document.body.classList.contains("reader-open")) {
+          return;
+        }
         if (dom.resetModalBackdrop.classList.contains("is-visible")) {
           modals.closeResetModal();
         } else if (dom.sheetBackdrop.classList.contains("is-visible")) {

@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/accordion.css" />
   <link rel="stylesheet" href="css/overlays.css" />
+  <link rel="stylesheet" href="css/reader.css" />
 
   <script defer src="js/defaults.js"></script>
   <script defer src="js/data.js"></script>
@@ -31,6 +32,7 @@
   <script defer src="js/sheets.js"></script>
   <script defer src="js/modals.js"></script>
   <script defer src="js/app.js"></script>
+  <script defer src="js/reader.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -187,6 +189,12 @@
             <line x1="12" y1="3" x2="12" y2="15"></line>
           </svg>
         </button>
+        <button id="dockReaderBtn" class="dock-icon-btn" type="button" aria-label="Open Bilingual Reader" title="Bilingual Reader">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </button>
       </div>
 
       <button id="dockNewTopicBtn" class="dock-new-topic-btn" type="button">
@@ -240,6 +248,198 @@
       <polyline points="20 6 9 17 4 12"></polyline>
     </svg>
     <span id="toastMessage">Copied to clipboard</span>
+  </div>
+
+  <!-- Bilingual Sketchbook Reader Overlay (Auto on mobile landscape + manual toggle) -->
+  <div id="bilingualReaderRoot" class="br-hidden" role="region" aria-label="Bilingual Sketchbook Reader">
+    <!-- Library & Bulk Import Screen -->
+    <section class="br-import-screen br-notebook-surface" id="brImportScreen" aria-label="Transcript Library and Import">
+      <div class="br-top-bar-actions">
+        <button type="button" class="br-floating-btn" id="brImportBackBtn" aria-label="Back to My Principles">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+          <span>Principles</span>
+        </button>
+
+        <button type="button" class="br-floating-btn" id="brImportFsBtn" aria-label="Toggle Fullscreen">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+          </svg>
+          <span>Fullscreen</span>
+        </button>
+      </div>
+
+      <div class="br-import-card">
+        <header class="br-import-header">
+          <h1 class="br-import-title">Bilingual Sketchbook</h1>
+          <p class="br-import-subtitle">
+            Upload one or multiple <code>English:</code> / <code>Hindi:</code> <code>.txt</code> files — stored offline in your browser library.
+          </p>
+        </header>
+
+        <div class="br-format-preview">
+          <div><strong>English:</strong> Google just released A2UI, a new open-source protocol.</div>
+          <div style="margin-top: 4px;"><strong>Hindi:</strong> Google ne abhi A2UI release kiya hai, ek naya open-source protocol.</div>
+        </div>
+
+        <div class="br-action-stack">
+          <div class="br-primary-row">
+            <label for="brFileInput" class="br-sketch-btn br-primary-btn" role="button" tabindex="0">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <line x1="9" y1="15" x2="15" y2="15"></line>
+              </svg>
+              <span>Import .txt File(s)</span>
+            </label>
+            <input type="file" id="brFileInput" multiple style="position:fixed;left:-9999px;top:-9999px;opacity:0;" />
+
+            <button type="button" id="brSampleBtn" class="br-sketch-btn br-secondary-btn">
+              Load Sample
+            </button>
+          </div>
+
+          <button type="button" id="brTogglePasteBtn" class="br-paste-toggle-link">
+            Or Paste Transcript Text
+          </button>
+
+          <div class="br-paste-drawer br-hidden" id="brPasteDrawer">
+            <input
+              type="text"
+              id="brPasteTitleInput"
+              class="br-input"
+              placeholder="Title (optional, e.g. Video 1)"
+              autocomplete="off"
+            />
+            <textarea
+              id="brPasteTextarea"
+              class="br-paste-textarea"
+              placeholder="Paste your English: and Hindi: lines here..."
+            ></textarea>
+            <button type="button" id="brLoadPastedBtn" class="br-sketch-btn br-secondary-btn">
+              Save &amp; Open Pasted Text
+            </button>
+          </div>
+        </div>
+
+        <div class="br-error-banner br-hidden" id="brErrorBanner" role="alert"></div>
+        <div class="br-status-banner br-hidden" id="brStatusBanner" role="status"></div>
+
+        <section class="br-library-section" id="brLibrarySection" aria-label="Saved Transcript Library">
+          <div class="br-library-header">
+            <h2 class="br-library-title">Saved Library</h2>
+            <span class="br-library-count" id="brLibraryCount">0</span>
+          </div>
+          <input
+            type="search"
+            id="brLibrarySearch"
+            class="br-input br-hidden"
+            placeholder="Filter saved transcripts..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div class="br-library-list" id="brLibraryList"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Reader Shell: 90% / 10% Landscape & Top / Bottom Portrait -->
+    <main class="br-reader-shell br-notebook-surface br-hidden" id="brReaderShell">
+      <section class="br-reading-pane" aria-label="Sentence Pair View">
+        <header class="br-top-hud">
+          <div class="br-hud-left">
+            <div class="br-sentence-counter" id="brSentenceCounter">01 / 06</div>
+            <div class="br-doc-title" id="brDocTitle"></div>
+          </div>
+
+          <div class="br-hud-right">
+            <div class="br-lang-dots-badge" id="brLangBadge" aria-label="Active Languages">
+              <span class="br-status-dot on-en" id="brDotEn"></span>
+              <span class="br-status-dot" id="brDotHi"></span>
+              <span id="brModeCodeText">EN</span>
+            </div>
+
+            <button type="button" class="br-hud-icon-btn" id="brChangeFileBtn" aria-label="Transcript Library" title="Transcript Library">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+            </button>
+
+            <button type="button" class="br-hud-icon-btn" id="brReaderBackBtn" aria-label="Back to My Principles" title="Back to My Principles">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="br-stage-area" id="brStageArea">
+          <div class="br-sentence-stack" id="brSentenceStack">
+            <article class="br-card-box br-card-english" id="brCardEnglish">
+              <p class="br-card-text br-en-text" id="brEnText"></p>
+            </article>
+
+            <article class="br-card-box br-card-hindi br-hidden" id="brCardHindi">
+              <p class="br-card-text br-hi-text" id="brHiText"></p>
+            </article>
+          </div>
+        </div>
+
+        <div class="br-progress-track" aria-hidden="true">
+          <div class="br-progress-fill" id="brProgressFill"></div>
+        </div>
+      </section>
+
+      <aside class="br-control-strip" aria-label="Reader Controls">
+        <div class="br-strip-top-group">
+          <button type="button" class="br-ctrl-fs-btn" id="brReaderFsBtn" aria-label="Toggle Fullscreen">
+            <svg id="brIconFsEnter" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+            </svg>
+            <svg id="brIconFsExit" class="br-hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="br-ctrl-lang-btn" id="brLangToggleBtn" data-mode="en" aria-label="Toggle English or Hindi">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="br-strip-center-group">
+          <div
+            class="br-slide-rocker"
+            id="brSlideRocker"
+            role="slider"
+            tabindex="0"
+            aria-label="Slide Up for Next, Down for Previous"
+            aria-valuemin="1"
+            aria-valuemax="6"
+            aria-valuenow="1"
+          >
+            <span class="br-rocker-notch"></span>
+            <div class="br-rocker-thumb" id="brRockerThumb">
+              <span class="br-grip-bar"></span>
+              <span class="br-grip-bar"></span>
+              <span class="br-grip-bar"></span>
+            </div>
+            <span class="br-rocker-notch"></span>
+          </div>
+        </div>
+
+        <div class="br-strip-bottom-spacer" aria-hidden="true"></div>
+      </aside>
+    </main>
   </div>
 </body>
 </html>
