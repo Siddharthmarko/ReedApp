@@ -1,4 +1,4 @@
-const CACHE_NAME = "my-principles-v4";
+const CACHE_NAME = "my-principles-v8";
 
 const PRECACHE_URLS = [
   "./",

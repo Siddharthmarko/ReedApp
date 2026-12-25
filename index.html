@@ -254,58 +254,64 @@
   <div id="bilingualReaderRoot" class="br-hidden" role="region" aria-label="Bilingual Sketchbook Reader">
     <!-- Library & Bulk Import Screen -->
     <section class="br-import-screen br-notebook-surface" id="brImportScreen" aria-label="Transcript Library and Import">
-      <div class="br-top-bar-actions">
-        <button type="button" class="br-floating-btn" id="brImportBackBtn" aria-label="Back to My Principles">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m15 18-6-6 6-6"></path>
-          </svg>
-          <span>Principles</span>
-        </button>
-
-        <button type="button" class="br-floating-btn" id="brImportFsBtn" aria-label="Toggle Fullscreen">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
-          </svg>
-          <span>Fullscreen</span>
-        </button>
-      </div>
-
-      <div class="br-import-card">
-        <header class="br-import-header">
-          <h1 class="br-import-title">Bilingual Sketchbook</h1>
-          <p class="br-import-subtitle">
-            Upload one or multiple <code>English:</code> / <code>Hindi:</code> <code>.txt</code> files — stored offline in your browser library.
-          </p>
-        </header>
-
-        <div class="br-format-preview">
-          <div><strong>English:</strong> Google just released A2UI, a new open-source protocol.</div>
-          <div style="margin-top: 4px;"><strong>Hindi:</strong> Google ne abhi A2UI release kiya hai, ek naya open-source protocol.</div>
+      <header class="br-top-bar-actions">
+        <div class="br-top-bar-left">
+          <button type="button" class="br-floating-btn" id="brImportBackBtn" aria-label="Back to My Principles">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+            <span>Principles</span>
+          </button>
         </div>
 
-        <div class="br-action-stack">
-          <div class="br-primary-row">
-            <label for="brFileInput" class="br-sketch-btn br-primary-btn" role="button" tabindex="0">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="12" y1="18" x2="12" y2="12"></line>
-                <line x1="9" y1="15" x2="15" y2="15"></line>
-              </svg>
-              <span>Import .txt File(s)</span>
-            </label>
-            <input type="file" id="brFileInput" multiple style="position:fixed;left:-9999px;top:-9999px;opacity:0;" />
+        <nav class="br-top-bar-menu" aria-label="Sketchbook actions">
+          <label for="brFileInput" class="br-floating-btn br-floating-btn-primary" role="button" tabindex="0">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <line x1="9" y1="15" x2="15" y2="15"></line>
+            </svg>
+            <span>Import</span>
+          </label>
+          <input type="file" id="brFileInput" multiple style="position:fixed;left:-9999px;top:-9999px;opacity:0;" />
 
-            <button type="button" id="brSampleBtn" class="br-sketch-btn br-secondary-btn">
-              Load Sample
-            </button>
-          </div>
-
-          <button type="button" id="brTogglePasteBtn" class="br-paste-toggle-link">
-            Or Paste Transcript Text
+          <button type="button" id="brTogglePasteBtn" class="br-floating-btn" aria-expanded="false" aria-controls="brPasteDrawer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            </svg>
+            <span>Paste</span>
           </button>
 
-          <div class="br-paste-drawer br-hidden" id="brPasteDrawer">
+          <button type="button" id="brSampleBtn" class="br-floating-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+            <span>Sample</span>
+          </button>
+
+          <button type="button" id="brCopyPromptBtn" class="br-floating-btn" aria-label="Copy transcript formatting prompt">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="brCopyPromptLabel">Copy Prompt</span>
+          </button>
+
+          <button type="button" class="br-floating-btn" id="brImportFsBtn" aria-label="Toggle Fullscreen" title="Fullscreen">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+            </svg>
+            <span class="br-btn-label-wide">Fullscreen</span>
+          </button>
+        </nav>
+      </header>
+
+      <div class="br-import-body">
+        <div class="br-paste-drawer br-hidden" id="brPasteDrawer">
+          <div class="br-paste-drawer-row">
             <input
               type="text"
               id="brPasteTitleInput"
@@ -313,12 +319,17 @@
               placeholder="Title (optional, e.g. Video 1)"
               autocomplete="off"
             />
-            <textarea
-              id="brPasteTextarea"
-              class="br-paste-textarea"
-              placeholder="Paste your English: and Hindi: lines here..."
-            ></textarea>
-            <button type="button" id="brLoadPastedBtn" class="br-sketch-btn br-secondary-btn">
+            <button type="button" id="brCancelPasteBtn" class="br-floating-btn br-paste-cancel-btn" aria-label="Close paste box">
+              Close
+            </button>
+          </div>
+          <textarea
+            id="brPasteTextarea"
+            class="br-paste-textarea"
+            placeholder="Paste your English: and Hindi: lines here..."
+          ></textarea>
+          <div class="br-paste-drawer-actions">
+            <button type="button" id="brLoadPastedBtn" class="br-sketch-btn br-primary-btn">
               Save &amp; Open Pasted Text
             </button>
           </div>
@@ -329,17 +340,19 @@
 
         <section class="br-library-section" id="brLibrarySection" aria-label="Saved Transcript Library">
           <div class="br-library-header">
-            <h2 class="br-library-title">Saved Library</h2>
-            <span class="br-library-count" id="brLibraryCount">0</span>
+            <div class="br-library-heading-group">
+              <h2 class="br-library-title">Transcripts</h2>
+              <span class="br-library-count" id="brLibraryCount">0</span>
+            </div>
+            <input
+              type="search"
+              id="brLibrarySearch"
+              class="br-input br-library-search br-hidden"
+              placeholder="Filter transcripts..."
+              autocomplete="off"
+              spellcheck="false"
+            />
           </div>
-          <input
-            type="search"
-            id="brLibrarySearch"
-            class="br-input br-hidden"
-            placeholder="Filter saved transcripts..."
-            autocomplete="off"
-            spellcheck="false"
-          />
           <div class="br-library-list" id="brLibraryList"></div>
         </section>
       </div>

@@ -9,6 +9,26 @@ window.PrinciplesApp = window.PrinciplesApp || {};
   const STORE_META = "meta";
   const META_LAST_ID = "lastTranscriptId";
 
+  const TRANSCRIPT_PROMPT = [
+    "Format this text file. Don't make paragraphs too long. Use proper punctuation.",
+    "Task: Create a Complete Bilingual English-to-Hinglish Subtitle Transcript",
+    "I am attaching a full YouTube subtitle transcript in a \".txt\" file. Your job is to convert the entire transcript from start to finish into a clean, sentence-by-sentence bilingual study file without summarizing, skipping, or cutting anything.",
+    "Follow these exact rules:",
+    "Preserve the Full Transcript",
+    "Include every single sentence and idea from beginning to end in the original sequence.",
+    "Clean up broken subtitle line breaks so each item is a complete, natural spoken sentence (1 to 2 lines max).",
+    "Do not summarize, paraphrase, or leave out any part of the video.",
+    "Use \"Mirrored Hinglish\" (1-to-1 Structural Match)",
+    "Directly below each English sentence, write its casual, everyday Hinglish translation.",
+    "Mirror the exact clause order and sentence flow of the English original so I can easily imagine and map the English words while reading the Hinglish. Do not rearrange the sentence into formal or textbook Hindi grammar.",
+    "Keep key English anchor words (nouns, verbs, adjectives, and common phrases) intact inside the Hinglish sentence, just like people naturally speak in casual urban Indian Hinglish.",
+    "Spacing, Labeling, and Formatting Rules",
+    "Add the label English:  directly at the start of every English sentence/paragraph, and Hindi:  directly at the start of every Hinglish sentence/paragraph.",
+    "Put a blank line (one full empty space) between the English sentence and its Hinglish translation.",
+    "Put two blank lines between one English-Hinglish pair and the next English sentence so every pair is visually separated and easy to scan.",
+    "Do not use bullet points or numbering."
+  ].join("\n");
+
   const SAMPLE_TRANSCRIPT = [
     "English: Google just released A2UI, which is a new open-source protocol that lets AI agents answer you with a real interface instead of just a bunch of text.",
     "",
@@ -55,7 +75,10 @@ window.PrinciplesApp = window.PrinciplesApp || {};
     iconFsExit: document.getElementById("brIconFsExit"),
     fileInput: document.getElementById("brFileInput"),
     sampleBtn: document.getElementById("brSampleBtn"),
+    copyPromptBtn: document.getElementById("brCopyPromptBtn"),
+    copyPromptLabel: document.getElementById("brCopyPromptLabel"),
     togglePasteBtn: document.getElementById("brTogglePasteBtn"),
+    cancelPasteBtn: document.getElementById("brCancelPasteBtn"),
     pasteDrawer: document.getElementById("brPasteDrawer"),
     pasteTitleInput: document.getElementById("brPasteTitleInput"),
     pasteTextarea: document.getElementById("brPasteTextarea"),
@@ -97,6 +120,7 @@ window.PrinciplesApp = window.PrinciplesApp || {};
   let pendingDeleteId = null;
   let pendingDeleteTimer = null;
   let saveProgressTimer = null;
+  let copyPromptTimer = null;
 
   // Overlay & rotation state
   let isOpen = false;
@@ -410,7 +434,7 @@ window.PrinciplesApp = window.PrinciplesApp || {};
       dom.libraryList.innerHTML = "";
       const empty = document.createElement("div");
       empty.className = "br-library-empty";
-      empty.textContent = "No saved transcripts yet. Import one or multiple .txt files above.";
+      empty.textContent = "No transcripts yet. Use Import or Paste in the top bar.";
       dom.libraryList.appendChild(empty);
       return;
     }
@@ -558,6 +582,10 @@ window.PrinciplesApp = window.PrinciplesApp || {};
   function closePasteDrawer() {
     if (!dom.pasteDrawer || dom.pasteDrawer.classList.contains("br-hidden")) return;
     dom.pasteDrawer.classList.add("br-hidden");
+    if (dom.togglePasteBtn) {
+      dom.togglePasteBtn.classList.remove("is-active");
+      dom.togglePasteBtn.setAttribute("aria-expanded", "false");
+    }
     if (App.history) {
       App.history.pop("reader-paste");
     }
@@ -579,38 +607,16 @@ window.PrinciplesApp = window.PrinciplesApp || {};
       openSource = "manual";
     }
 
-    // If we already have active pairs loaded, show the reader immediately
+    // If reading mode is already active in this session, keep it visible
     if (pairs.length > 0 && !dom.readerShell.classList.contains("br-hidden")) {
       requestAnimationFrame(fitTextToScreen);
       return;
     }
 
-    refreshLibrary().then((list) => {
-      if (!isOpen) return;
-      if (pairs.length > 0) {
-        dom.importScreen.classList.add("br-hidden");
-        dom.readerShell.classList.remove("br-hidden");
-        renderReader();
-        return;
-      }
-
-      if (list.length > 0) {
-        dbGetMeta(META_LAST_ID)
-          .then((lastId) => {
-            if (!isOpen) return;
-            const match = (lastId && list.find((item) => item.id === lastId)) || list[0];
-            if (match) {
-              openTranscriptRecord(match);
-            }
-          })
-          .catch(() => {
-            if (isOpen && list[0]) openTranscriptRecord(list[0]);
-          });
-      } else {
-        dom.readerShell.classList.add("br-hidden");
-        dom.importScreen.classList.remove("br-hidden");
-      }
-    });
+    // Otherwise open on the Sketchbook menu / transcript library screen
+    dom.readerShell.classList.add("br-hidden");
+    dom.importScreen.classList.remove("br-hidden");
+    refreshLibrary();
   }
 
   function hideOverlay(fromUserAction) {
@@ -625,6 +631,10 @@ window.PrinciplesApp = window.PrinciplesApp || {};
     openSource = null;
     if (dom.pasteDrawer && !dom.pasteDrawer.classList.contains("br-hidden")) {
       dom.pasteDrawer.classList.add("br-hidden");
+    }
+    if (dom.togglePasteBtn) {
+      dom.togglePasteBtn.classList.remove("is-active");
+      dom.togglePasteBtn.setAttribute("aria-expanded", "false");
     }
     rootEl.classList.add("br-hidden");
     document.body.classList.remove("reader-open");
@@ -716,13 +726,9 @@ window.PrinciplesApp = window.PrinciplesApp || {};
         return refreshLibrary();
       })
       .then(() => {
-        if (savedRecords.length === 1 && failedMessages.length === 0) {
-          openTranscriptRecord(savedRecords[0]);
-          return;
-        }
-
         if (savedRecords.length > 0 && failedMessages.length === 0) {
-          showStatus(`Saved ${savedRecords.length} transcripts to your offline library. Tap any to read.`);
+          const label = savedRecords.length === 1 ? "transcript" : "transcripts";
+          showStatus(`Saved ${savedRecords.length} ${label} to your library. Tap to read.`);
         } else if (savedRecords.length > 0 && failedMessages.length > 0) {
           showError(`Saved ${savedRecords.length}, skipped ${failedMessages.length}. ${failedMessages[0]}`);
         } else if (failedMessages.length > 0) {
@@ -732,6 +738,51 @@ window.PrinciplesApp = window.PrinciplesApp || {};
       .catch((err) => {
         dom.fileInput.value = "";
         showError(`Import error: ${err.message}`);
+      });
+  }
+
+  function copyTextToClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+    }
+    return fallbackCopyText(text);
+  }
+
+  function fallbackCopyText(text) {
+    return new Promise((resolve, reject) => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) resolve();
+        else reject(new Error("Clipboard copy was blocked."));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  function handleCopyPrompt() {
+    copyTextToClipboard(TRANSCRIPT_PROMPT)
+      .then(() => {
+        if (dom.copyPromptBtn) dom.copyPromptBtn.classList.add("is-copied");
+        if (dom.copyPromptLabel) dom.copyPromptLabel.textContent = "Copied!";
+        clearTimeout(copyPromptTimer);
+        copyPromptTimer = setTimeout(() => {
+          if (dom.copyPromptBtn) dom.copyPromptBtn.classList.remove("is-copied");
+          if (dom.copyPromptLabel) dom.copyPromptLabel.textContent = "Copy Prompt";
+        }, 1800);
+        showStatus("Prompt copied! Paste it in any AI chat with your transcript.");
+      })
+      .catch((err) => {
+        showError(`Could not copy prompt: ${err.message}`);
       });
   }
 
@@ -1099,9 +1150,15 @@ window.PrinciplesApp = window.PrinciplesApp || {};
 
     dom.sampleBtn.addEventListener("click", handleLoadSample);
 
+    if (dom.copyPromptBtn) {
+      dom.copyPromptBtn.addEventListener("click", handleCopyPrompt);
+    }
+
     dom.togglePasteBtn.addEventListener("click", () => {
       if (dom.pasteDrawer.classList.contains("br-hidden")) {
         dom.pasteDrawer.classList.remove("br-hidden");
+        dom.togglePasteBtn.classList.add("is-active");
+        dom.togglePasteBtn.setAttribute("aria-expanded", "true");
         if (App.history) {
           App.history.push("reader-paste", closePasteDrawer);
         }
@@ -1111,6 +1168,10 @@ window.PrinciplesApp = window.PrinciplesApp || {};
         closePasteDrawer();
       }
     });
+
+    if (dom.cancelPasteBtn) {
+      dom.cancelPasteBtn.addEventListener("click", closePasteDrawer);
+    }
 
     dom.loadPastedBtn.addEventListener("click", handleSavePasted);
 
