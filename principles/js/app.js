@@ -199,6 +199,23 @@
     dom.stickyToolbar.classList.toggle("is-stuck", isStuck);
   }
 
+  function scrollToTopInstant() {
+    if (window.scrollY === 0) return;
+    const prev = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    document.documentElement.style.scrollBehavior = prev;
+    updateStickyState();
+  }
+
+  function focusSearchInput() {
+    try {
+      dom.searchInput.focus({ preventScroll: true });
+    } catch (err) {
+      dom.searchInput.focus();
+    }
+  }
+
   function allowsNativeSelection(target) {
     const el = target && target.nodeType === 1 ? target : target && target.parentElement;
     if (!el || typeof el.closest !== "function") return false;
@@ -226,19 +243,25 @@
       }
     });
 
+    dom.searchInput.addEventListener("focus", () => {
+      scrollToTopInstant();
+    });
+
     dom.searchInput.addEventListener("input", () => {
       state.searchQuery = dom.searchInput.value;
       dom.searchClearBtn.classList.toggle("visible", state.searchQuery.length > 0);
       closeReorderPopover();
       accordion.render();
+      scrollToTopInstant();
     });
 
     dom.searchClearBtn.addEventListener("click", () => {
       state.searchQuery = "";
       dom.searchInput.value = "";
       dom.searchClearBtn.classList.remove("visible");
-      dom.searchInput.focus();
       accordion.render();
+      scrollToTopInstant();
+      focusSearchInput();
     });
 
     dom.toggleAllBtn.addEventListener("click", () => {
@@ -290,25 +313,22 @@
 
     dom.dockSearchBtn.addEventListener("click", () => {
       closeReorderPopover();
-      dom.searchInput.focus();
+      scrollToTopInstant();
+      focusSearchInput();
     });
 
     dom.dockExportBtn.addEventListener("click", () => {
       closeReorderPopover();
       modals.exportPrinciplesToJsonFile();
     });
-    dom.exportBtnFooter.addEventListener("click", modals.exportPrinciplesToJsonFile);
-    dom.resetBtnFooter.addEventListener("click", modals.openResetModal);
+    dom.dockResetBtn.addEventListener("click", () => {
+      closeReorderPopover();
+      modals.openResetModal();
+    });
     dom.dockNewTopicBtn.addEventListener("click", () => {
       closeReorderPopover();
       sheets.openNewTopicSheet();
     });
-    if (dom.headerNewTopicBtn) {
-      dom.headerNewTopicBtn.addEventListener("click", () => {
-        closeReorderPopover();
-        sheets.openNewTopicSheet();
-      });
-    }
 
     dom.sheetCloseBtn.addEventListener("click", sheets.closeSheet);
     dom.sheetBackdrop.addEventListener("click", (e) => {

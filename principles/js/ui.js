@@ -32,15 +32,12 @@
     overviewRingCount: document.getElementById("overviewRingCount"),
     savedStatusPill: document.getElementById("savedStatusPill"),
     savedStatusText: document.getElementById("savedStatusText"),
-    headerNewTopicBtn: document.getElementById("headerNewTopicBtn"),
 
     dockHomeBtn: document.getElementById("dockHomeBtn"),
     dockSearchBtn: document.getElementById("dockSearchBtn"),
     dockExportBtn: document.getElementById("dockExportBtn"),
+    dockResetBtn: document.getElementById("dockResetBtn"),
     dockNewTopicBtn: document.getElementById("dockNewTopicBtn"),
-
-    exportBtnFooter: document.getElementById("exportBtnFooter"),
-    resetBtnFooter: document.getElementById("resetBtnFooter"),
 
     sheetBackdrop: document.getElementById("sheetBackdrop"),
     sheetBadge: document.getElementById("sheetBadge"),

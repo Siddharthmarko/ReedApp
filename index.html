@@ -61,13 +61,6 @@
           </div>
           <h1 class="app-title">My Principles</h1>
         </div>
-
-        <button id="headerNewTopicBtn" class="header-add-btn" type="button" aria-label="Create new topic" title="New Topic">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-          </svg>
-        </button>
       </div>
 
       <!-- Summary Card -->
@@ -119,25 +112,6 @@
           <span id="toggleAllText" class="toggle-all-label">Expand All</span>
         </button>
 
-        <div class="reorder-control">
-          <button
-            id="reorderMenuBtn"
-            class="toolbar-icon-btn"
-            type="button"
-            aria-label="Reorder items"
-            aria-haspopup="menu"
-            aria-expanded="false"
-            aria-controls="reorderPopover"
-            title="Reorder topics, subtopics, or principles"
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 20h9"></path>
-              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
-            </svg>
-          </button>
-
-          <div id="reorderPopover" class="reorder-popover" role="menu" aria-label="Choose what to reorder" hidden></div>
-        </div>
       </div>
 
       <div id="reorderBanner" class="reorder-banner" hidden>
@@ -152,30 +126,6 @@
     <!-- Main 3-Layer Accordion -->
     <main class="main-content">
       <div id="topicsContainer" class="topics-list" aria-live="polite"></div>
-
-      <!-- Offline Data Utilities -->
-      <section class="utility-card" aria-label="Local data utilities">
-        <div class="utility-header">
-          <span class="utility-title">Offline Storage Utilities</span>
-        </div>
-        <div class="utility-actions">
-          <button id="exportBtnFooter" class="utility-btn" type="button" aria-label="Backup / Export JSON" title="Backup / Export JSON">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span class="utility-btn-label"><span class="label-full">Backup / </span>Export<span class="label-full"> JSON</span></span>
-          </button>
-          <button id="resetBtnFooter" class="utility-btn is-danger" type="button" aria-label="Reset to Defaults" title="Reset to Defaults">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-              <path d="M3 3v5h5"></path>
-            </svg>
-            <span class="utility-btn-label">Reset<span class="label-full"> to Defaults</span></span>
-          </button>
-        </div>
-      </section>
     </main>
   </div>
 
@@ -195,11 +145,36 @@
             <path d="m21 21-4.3-4.3"></path>
           </svg>
         </button>
+        <div class="reorder-control">
+          <button
+            id="reorderMenuBtn"
+            class="dock-icon-btn"
+            type="button"
+            aria-label="Reorder items"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="reorderPopover"
+            title="Reorder topics, subtopics, or principles"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+          </button>
+
+          <div id="reorderPopover" class="reorder-popover" role="menu" aria-label="Choose what to reorder" hidden></div>
+        </div>
         <button id="dockExportBtn" class="dock-icon-btn" type="button" aria-label="Export principles as JSON file" title="Export JSON">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </button>
+        <button id="dockResetBtn" class="dock-icon-btn is-danger" type="button" aria-label="Reset to Defaults" title="Reset to Defaults">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
           </svg>
         </button>
         <button id="dockReaderBtn" class="dock-icon-btn" type="button" aria-label="Open Bilingual Reader" title="Bilingual Reader">
@@ -210,12 +185,12 @@
         </button>
       </div>
 
-      <button id="dockNewTopicBtn" class="dock-new-topic-btn" type="button">
+      <button id="dockNewTopicBtn" class="dock-new-topic-btn" type="button" aria-label="New Topic" title="New Topic">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
           <line x1="12" y1="5" x2="12" y2="19"></line>
           <line x1="5" y1="12" x2="19" y2="12"></line>
         </svg>
-        <span>New Topic</span>
+        <span class="dock-new-topic-label">New Topic</span>
       </button>
     </nav>
     <div id="bottomHint" class="bottom-hint">Tap to edit • Use pencil to reorder</div>
