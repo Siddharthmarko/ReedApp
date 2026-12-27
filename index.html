@@ -17,22 +17,32 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23E56B2D'/%3E%3Cpath d='M20 22h24M20 32h18M20 42h22' stroke='%23FFFFFF' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E" />
 
-  <link rel="stylesheet" href="css/variables.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/accordion.css" />
-  <link rel="stylesheet" href="css/overlays.css" />
-  <link rel="stylesheet" href="css/reader.css" />
+  <link rel="stylesheet" href="principles/css/variables.css" />
+  <link rel="stylesheet" href="principles/css/layout.css" />
+  <link rel="stylesheet" href="principles/css/accordion.css" />
+  <link rel="stylesheet" href="principles/css/overlays.css" />
 
-  <script defer src="js/defaults.js"></script>
-  <script defer src="js/data.js"></script>
-  <script defer src="js/icons.js"></script>
-  <script defer src="js/ui.js"></script>
-  <script defer src="js/drag.js"></script>
-  <script defer src="js/accordion.js"></script>
-  <script defer src="js/sheets.js"></script>
-  <script defer src="js/modals.js"></script>
-  <script defer src="js/app.js"></script>
-  <script defer src="js/reader.js"></script>
+  <link rel="stylesheet" href="reader/css/base.css" />
+  <link rel="stylesheet" href="reader/css/library.css" />
+  <link rel="stylesheet" href="reader/css/reader.css" />
+
+  <script defer src="principles/js/defaults.js"></script>
+  <script defer src="principles/js/data.js"></script>
+  <script defer src="principles/js/icons.js"></script>
+  <script defer src="principles/js/ui.js"></script>
+  <script defer src="principles/js/drag.js"></script>
+  <script defer src="principles/js/accordion.js"></script>
+  <script defer src="principles/js/sheets.js"></script>
+  <script defer src="principles/js/modals.js"></script>
+  <script defer src="principles/js/app.js"></script>
+
+  <script defer src="reader/js/core.js"></script>
+  <script defer src="reader/js/db.js"></script>
+  <script defer src="reader/js/parser.js"></script>
+  <script defer src="reader/js/highlights.js"></script>
+  <script defer src="reader/js/library.js"></script>
+  <script defer src="reader/js/view.js"></script>
+  <script defer src="reader/js/app.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -284,6 +294,15 @@
             <span>Paste</span>
           </button>
 
+          <button type="button" id="brToggleExportBtn" class="br-floating-btn" aria-expanded="false" aria-controls="brExportDrawer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Export</span>
+          </button>
+
           <button type="button" id="brSampleBtn" class="br-floating-btn">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
@@ -335,14 +354,66 @@
           </div>
         </div>
 
+        <div class="br-export-drawer br-hidden" id="brExportDrawer">
+          <div class="br-export-drawer-row">
+            <label for="brExportScopeSelect" class="br-export-label">Export from:</label>
+            <select id="brExportScopeSelect" class="br-input br-export-select"></select>
+            <button type="button" id="brCancelExportBtn" class="br-floating-btn br-paste-cancel-btn" aria-label="Close export menu">
+              Close
+            </button>
+          </div>
+          <div class="br-export-actions">
+            <button type="button" id="brExportTranscriptBtn" class="br-sketch-btn br-secondary-btn">
+              Transcript (.txt)
+            </button>
+            <button type="button" id="brExportHighlightsBtn" class="br-sketch-btn br-secondary-btn">
+              Highlights (.json)
+            </button>
+            <button type="button" id="brExportBothBtn" class="br-sketch-btn br-primary-btn">
+              Both (.txt + .json)
+            </button>
+          </div>
+        </div>
+
         <div class="br-error-banner br-hidden" id="brErrorBanner" role="alert"></div>
         <div class="br-status-banner br-hidden" id="brStatusBanner" role="status"></div>
 
-        <section class="br-library-section" id="brLibrarySection" aria-label="Saved Transcript Library">
+        <div class="br-tabs-toolbar">
+          <div class="br-view-tabs" role="tablist" aria-label="Sketchbook Views">
+            <button type="button" role="tab" id="brTabTranscripts" class="br-view-tab is-active" aria-selected="true" aria-controls="brLibrarySection">
+              <span>Transcripts</span>
+              <span class="br-library-count" id="brLibraryCount">0</span>
+            </button>
+            <button type="button" role="tab" id="brTabHighlights" class="br-view-tab" aria-selected="false" aria-controls="brHighlightsSection">
+              <span>Highlights</span>
+              <span class="br-library-count" id="brHighlightsCount">0</span>
+            </button>
+          </div>
+
+          <div class="br-highlights-header-actions br-hidden" id="brHighlightsActions">
+            <button type="button" id="brExportAllHlBtn" class="br-floating-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Export JSON</span>
+            </button>
+            <input
+              type="search"
+              id="brHighlightsSearch"
+              class="br-input br-library-search br-hidden"
+              placeholder="Filter highlights..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+        </div>
+
+        <section class="br-library-section" id="brLibrarySection" role="tabpanel" aria-labelledby="brTabTranscripts">
           <div class="br-library-header">
             <div class="br-library-heading-group">
               <h2 class="br-library-title">Transcripts</h2>
-              <span class="br-library-count" id="brLibraryCount">0</span>
             </div>
             <input
               type="search"
@@ -354,6 +425,23 @@
             />
           </div>
           <div class="br-library-list" id="brLibraryList"></div>
+        </section>
+
+        <section class="br-library-section br-hidden" id="brHighlightsSection" role="tabpanel" aria-labelledby="brTabHighlights">
+          <h2 class="sr-only">Saved Highlights</h2>
+          <div class="br-hl-filter-bar br-hidden" id="brHighlightsFilterBar">
+            <span class="br-hl-filter-chip">
+              <span class="br-hl-filter-name" id="brHighlightsFilterName"></span>
+              <button
+                type="button"
+                id="brClearHlFilterBtn"
+                class="br-hl-filter-clear"
+                aria-label="Clear transcript filter and show all highlights"
+                title="Show all highlights"
+              >×</button>
+            </span>
+          </div>
+          <div class="br-highlights-list" id="brHighlightsList"></div>
         </section>
       </div>
     </section>
@@ -374,6 +462,14 @@
               <span id="brModeCodeText">EN</span>
             </div>
 
+            <button type="button" class="br-hud-icon-btn" id="brOpenHighlightsBtn" aria-label="Saved Highlights" title="Saved Highlights">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 20 9-9-4-4-9 9v4h4Z"></path>
+                <path d="m14 6 4 4"></path>
+                <path d="M3 21h18"></path>
+              </svg>
+            </button>
+
             <button type="button" class="br-hud-icon-btn" id="brChangeFileBtn" aria-label="Transcript Library" title="Transcript Library">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="8" y1="6" x2="21" y2="6"></line>
@@ -385,7 +481,7 @@
               </svg>
             </button>
 
-            <button type="button" class="br-hud-icon-btn" id="brReaderBackBtn" aria-label="Back to My Principles" title="Back to My Principles">
+            <button type="button" class="br-hud-icon-btn" id="brReaderBackBtn" aria-label="Back to Transcripts" title="Back to Transcripts">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
                 <path d="M18 6 6 18M6 6l12 12"></path>
               </svg>
@@ -408,6 +504,15 @@
         <div class="br-progress-track" aria-hidden="true">
           <div class="br-progress-fill" id="brProgressFill"></div>
         </div>
+
+        <div class="br-hl-popover br-hidden" id="brHlPopover" role="dialog" aria-label="Saved highlight actions">
+          <span class="br-hl-popover-text" id="brHlPopoverText"></span>
+          <button type="button" class="br-hl-popover-del" id="brHlPopoverDeleteBtn" aria-label="Delete highlight">
+            Delete
+          </button>
+        </div>
+
+        <div class="br-hl-toast br-hidden" id="brHlToast" role="status" aria-live="polite"></div>
       </section>
 
       <aside class="br-control-strip" aria-label="Reader Controls">

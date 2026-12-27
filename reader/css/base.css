@@ -1,0 +1,222 @@
+/* ==========================================================================
+   BILINGUAL SKETCHBOOK READER — BASE TOKENS & SHARED CONTROLS
+   Scoped to #bilingualReaderRoot so it never collides with My Principles.
+   ========================================================================== */
+
+body.reader-open {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+#bilingualReaderRoot {
+  --br-paper-bg: #F7F4EB;
+  --br-paper-rule: #E4DEC9;
+  --br-margin-rule: #E06D53;
+  --br-panel-bg: #EFECE2;
+  --br-panel-border: #C7C0B2;
+  --br-card-en-bg: #FCFBF7;
+  --br-card-hi-bg: #FAF6EC;
+  --br-ink: #23211E;
+  --br-ink-soft: #4A463E;
+  --br-ink-muted: #7B7468;
+  --br-sage-bg: #DCE8DF;
+  --br-blush-bg: #F4DFD8;
+  --br-error-bg: #FCECE8;
+  --br-hl-bg: #FDE68A;
+  --br-hl-bg-active: #FCD34D;
+  --br-hl-border: #B45309;
+
+  /* Hand-drawn organic border radii */
+  --br-sketch-card: 14px 4px 12px 5px / 4px 13px 5px 12px;
+  --br-sketch-btn: 11px 4px 10px 5px / 5px 10px 4px 11px;
+  --br-sketch-pill: 24px 18px 22px 20px / 20px 22px 18px 24px;
+  --br-sketch-circle: 52% 48% 51% 49% / 49% 52% 48% 51%;
+
+  /* Offline system font stacks */
+  --br-font-serif: Georgia, 'Times New Roman', serif;
+  --br-font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --br-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 900;
+  background-color: var(--br-paper-bg);
+  color: var(--br-ink);
+  font-family: var(--br-font-sans);
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  animation: br-overlay-in 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes br-overlay-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes br-drawer-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+#bilingualReaderRoot,
+#bilingualReaderRoot *,
+#bilingualReaderRoot *::before,
+#bilingualReaderRoot *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#bilingualReaderRoot.br-hidden,
+#bilingualReaderRoot .br-hidden {
+  display: none !important;
+}
+
+/* Ruled Notebook Surface (Zero external assets or gradients) */
+#bilingualReaderRoot .br-notebook-surface {
+  background-color: var(--br-paper-bg);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    var(--br-paper-rule) 31px,
+    var(--br-paper-rule) 32px
+  );
+  background-position: 0 18px;
+}
+
+/* Shared Hand-Drawn Buttons, Inputs & Banners */
+#bilingualReaderRoot .br-floating-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  background-color: var(--br-card-en-bg);
+  color: var(--br-ink);
+  border: 2px solid var(--br-ink);
+  border-radius: var(--br-sketch-btn);
+  box-shadow: 2px 3px 0 var(--br-ink);
+  font-family: var(--br-font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 110ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+#bilingualReaderRoot .br-floating-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--br-ink);
+}
+
+#bilingualReaderRoot .br-floating-btn-primary {
+  background-color: var(--br-ink);
+  color: var(--br-card-en-bg);
+  box-shadow: 2px 3px 0 var(--br-margin-rule);
+}
+
+#bilingualReaderRoot .br-floating-btn-primary:active {
+  box-shadow: 0 0 0 var(--br-margin-rule);
+}
+
+#bilingualReaderRoot .br-floating-btn.is-active {
+  background-color: var(--br-blush-bg);
+}
+
+#bilingualReaderRoot .br-floating-btn.is-copied {
+  background-color: var(--br-sage-bg);
+}
+
+#bilingualReaderRoot .br-sketch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: 2px solid var(--br-ink);
+  border-radius: var(--br-sketch-btn);
+  box-shadow: 2px 3px 0 var(--br-ink);
+  font-family: var(--br-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+#bilingualReaderRoot .br-sketch-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--br-ink);
+}
+
+#bilingualReaderRoot .br-primary-btn {
+  background-color: var(--br-ink);
+  color: var(--br-card-en-bg);
+  box-shadow: 2px 3px 0 var(--br-margin-rule);
+}
+
+#bilingualReaderRoot .br-primary-btn:active {
+  box-shadow: 0 0 0 var(--br-margin-rule);
+}
+
+#bilingualReaderRoot .br-secondary-btn {
+  background-color: var(--br-card-en-bg);
+  color: var(--br-ink);
+}
+
+#bilingualReaderRoot .br-input {
+  width: 100%;
+  padding: 7px 11px;
+  background-color: var(--br-paper-bg);
+  color: var(--br-ink);
+  border: 2px solid var(--br-ink);
+  border-radius: var(--br-sketch-btn);
+  font-family: var(--br-font-sans);
+  font-size: 13px;
+}
+
+#bilingualReaderRoot .br-input:focus {
+  outline: none;
+  background-color: #FFFFFF;
+}
+
+#bilingualReaderRoot .br-error-banner {
+  background-color: var(--br-error-bg);
+  border: 2px solid var(--br-margin-rule);
+  border-radius: var(--br-sketch-btn);
+  padding: 8px 12px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #8A2A1B;
+  font-weight: 600;
+}
+
+#bilingualReaderRoot .br-status-banner {
+  background-color: var(--br-sage-bg);
+  border: 2px solid var(--br-ink);
+  border-radius: var(--br-sketch-btn);
+  padding: 8px 12px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--br-ink);
+  font-weight: 600;
+}
