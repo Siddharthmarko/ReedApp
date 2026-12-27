@@ -3,26 +3,34 @@
 
   const { state, dom, data, ui, persistPrinciples } = App;
 
-  async function exportPrinciplesToClipboard() {
-    const formatted = JSON.stringify(state.principles, null, 2);
+  function exportPrinciplesToJsonFile() {
     try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(formatted);
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = formatted;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-      }
-      ui.showToast("Formatted JSON copied to clipboard");
+      const formatted = JSON.stringify(state.principles, null, 2);
+      const now = new Date();
+      const dateStamp = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, "0"),
+        String(now.getDate()).padStart(2, "0")
+      ].join("-");
+      const filename = `my-principles-${dateStamp}.json`;
+
+      const blob = new Blob([formatted], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => {
+        URL.revokeObjectURL(url);
+      }, 1000);
+
+      ui.showToast(`Exported ${filename}`);
     } catch (err) {
-      console.error("Clipboard copy failed:", err);
-      ui.showToast("Could not copy automatically — check clipboard permissions");
+      console.error("JSON export failed:", err);
+      ui.showToast("Could not export JSON file");
     }
   }
 
@@ -82,7 +90,7 @@
   }
 
   App.modals = {
-    exportPrinciplesToClipboard,
+    exportPrinciplesToJsonFile,
     openResetModal,
     closeResetModal,
     initResetModal

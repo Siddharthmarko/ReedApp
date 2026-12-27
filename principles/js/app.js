@@ -199,7 +199,33 @@
     dom.stickyToolbar.classList.toggle("is-stuck", isStuck);
   }
 
+  function allowsNativeSelection(target) {
+    const el = target && target.nodeType === 1 ? target : target && target.parentElement;
+    if (!el || typeof el.closest !== "function") return false;
+    return Boolean(el.closest("input, textarea, [contenteditable='true'], #brEnText"));
+  }
+
   function bindEvents() {
+    // Prevent browser text-selection callouts, long-press menus, and drag ghosts
+    // outside editable fields and the Reader's English highlight surface.
+    document.addEventListener("contextmenu", (e) => {
+      if (!allowsNativeSelection(e.target)) {
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener("selectstart", (e) => {
+      if (!allowsNativeSelection(e.target)) {
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener("dragstart", (e) => {
+      if (!allowsNativeSelection(e.target)) {
+        e.preventDefault();
+      }
+    });
+
     dom.searchInput.addEventListener("input", () => {
       state.searchQuery = dom.searchInput.value;
       dom.searchClearBtn.classList.toggle("visible", state.searchQuery.length > 0);
@@ -269,9 +295,9 @@
 
     dom.dockExportBtn.addEventListener("click", () => {
       closeReorderPopover();
-      modals.exportPrinciplesToClipboard();
+      modals.exportPrinciplesToJsonFile();
     });
-    dom.exportBtnFooter.addEventListener("click", modals.exportPrinciplesToClipboard);
+    dom.exportBtnFooter.addEventListener("click", modals.exportPrinciplesToJsonFile);
     dom.resetBtnFooter.addEventListener("click", modals.openResetModal);
     dom.dockNewTopicBtn.addEventListener("click", () => {
       closeReorderPopover();

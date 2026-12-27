@@ -199,6 +199,7 @@
     }
 
     document.addEventListener("selectionchange", highlights.onSelectionChange);
+    document.addEventListener("touchstart", highlights.onDocumentPointerDownCapture, { capture: true, passive: true });
     document.addEventListener("pointerdown", highlights.onDocumentPointerDownCapture, true);
 
     dom.importFsBtn.addEventListener("click", view.toggleFullscreen);

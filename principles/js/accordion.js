@@ -360,6 +360,7 @@
       chevronBtn.appendChild(ui.createSvgIcon([{ d: "m6 9 6 6 6-6" }], 16, 2.2));
 
       const handleToggle = () => {
+        if (ui.haptic) ui.haptic(6);
         if (state.expandedTopicIds.has(topic.id)) {
           state.expandedTopicIds.delete(topic.id);
           card.classList.remove("is-open", "is-just-opened");

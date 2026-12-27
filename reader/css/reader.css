@@ -186,6 +186,13 @@
   margin: 0;
   word-wrap: break-word;
   overflow-wrap: break-word;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#bilingualReaderRoot .br-en-text,
+#bilingualReaderRoot .br-en-text * {
   user-select: text;
   -webkit-user-select: text;
 }
@@ -196,6 +203,8 @@
   font-weight: 600;
   line-height: 1.38;
   color: var(--br-ink);
+  -webkit-touch-callout: default;
+  cursor: text;
 }
 
 #bilingualReaderRoot .br-hi-text {

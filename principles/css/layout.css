@@ -95,9 +95,11 @@
   transition: background-color 150ms ease, transform 140ms ease, box-shadow 150ms ease;
 }
 
-.header-add-btn:hover {
-  background: var(--brand-accent-hover);
-  box-shadow: 0 8px 20px rgba(229, 107, 45, 0.34);
+@media (hover: hover) and (pointer: fine) {
+  .header-add-btn:hover {
+    background: var(--brand-accent-hover);
+    box-shadow: 0 8px 20px rgba(229, 107, 45, 0.34);
+  }
 }
 
 .header-add-btn:active {
@@ -195,9 +197,11 @@
   transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
 }
 
-.toggle-all-btn:hover {
-  background: var(--surface-pill);
-  border-color: var(--border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .toggle-all-btn:hover {
+    background: var(--surface-pill);
+    border-color: var(--border-strong);
+  }
 }
 
 .toggle-all-btn:active {
@@ -243,9 +247,11 @@
   transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
 }
 
-.toolbar-icon-btn:hover {
-  background: var(--surface-pill);
-  border-color: var(--border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .toolbar-icon-btn:hover {
+    background: var(--surface-pill);
+    border-color: var(--border-strong);
+  }
 }
 
 .toolbar-icon-btn:active {
@@ -325,8 +331,10 @@
   transition: background-color 140ms ease, color 140ms ease, transform 110ms ease;
 }
 
-.reorder-option-btn:hover:not(:disabled) {
-  background: var(--surface-hover);
+@media (hover: hover) and (pointer: fine) {
+  .reorder-option-btn:hover:not(:disabled) {
+    background: var(--surface-hover);
+  }
 }
 
 .reorder-option-btn:active:not(:disabled) {
@@ -455,8 +463,10 @@
   transition: background-color 140ms ease, transform 120ms ease;
 }
 
-.reorder-done-btn:hover {
-  background: var(--brand-accent-hover);
+@media (hover: hover) and (pointer: fine) {
+  .reorder-done-btn:hover {
+    background: var(--brand-accent-hover);
+  }
 }
 
 .reorder-done-btn:active {
@@ -536,9 +546,11 @@
   pointer-events: auto;
 }
 
-.search-clear:hover {
-  background: var(--border-strong);
-  color: var(--text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .search-clear:hover {
+    background: var(--border-strong);
+    color: var(--text-primary);
+  }
 }
 
 .search-clear:active {
@@ -622,9 +634,11 @@
   }
 }
 
-.utility-btn:hover {
-  background: var(--surface-pill);
-  border-color: var(--border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .utility-btn:hover {
+    background: var(--surface-pill);
+    border-color: var(--border-strong);
+  }
 }
 
 .utility-btn:active {
@@ -635,9 +649,11 @@
   color: var(--danger);
 }
 
-.utility-btn.is-danger:hover {
-  background: var(--danger-bg);
-  border-color: var(--danger-border);
+@media (hover: hover) and (pointer: fine) {
+  .utility-btn.is-danger:hover {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+  }
 }
 
 /* Floating Bottom Dock */
@@ -689,9 +705,11 @@
   transition: background-color 150ms ease, color 150ms ease, transform 120ms ease;
 }
 
-.dock-icon-btn:hover {
-  background: var(--surface-pill);
-  color: var(--text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .dock-icon-btn:hover {
+    background: var(--surface-pill);
+    color: var(--text-primary);
+  }
 }
 
 .dock-icon-btn:active {
@@ -732,8 +750,10 @@
   }
 }
 
-.dock-new-topic-btn:hover {
-  background: var(--accent-dark-hover);
+@media (hover: hover) and (pointer: fine) {
+  .dock-new-topic-btn:hover {
+    background: var(--accent-dark-hover);
+  }
 }
 
 .dock-new-topic-btn:active {

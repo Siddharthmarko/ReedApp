@@ -13,6 +13,7 @@
 
   function showSheet(badge, title, renderBodyFn) {
     const wasVisible = dom.sheetBackdrop.classList.contains("is-visible");
+    resetSheetDragStyles();
     dom.sheetBadge.textContent = badge;
     dom.sheetTitle.textContent = title;
     dom.sheetBody.innerHTML = "";
@@ -27,6 +28,7 @@
 
   function closeSheet() {
     if (!dom.sheetBackdrop.classList.contains("is-visible")) return;
+    resetSheetDragStyles();
     dom.sheetBackdrop.classList.remove("is-visible");
     dom.sheetBackdrop.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
@@ -35,6 +37,138 @@
       App.history.pop("bottom-sheet");
     }
   }
+
+  const bottomSheetEl = document.getElementById("bottomSheet");
+  let sheetDrag = null;
+
+  function resetSheetDragStyles() {
+    if (bottomSheetEl) {
+      bottomSheetEl.classList.remove("is-sheet-dragging");
+      bottomSheetEl.style.transform = "";
+    }
+    if (dom.sheetBackdrop) {
+      dom.sheetBackdrop.classList.remove("is-sheet-dragging");
+      dom.sheetBackdrop.style.opacity = "";
+    }
+  }
+
+  function initSheetSwipeToDismiss() {
+    if (!bottomSheetEl || !dom.sheetBackdrop) return;
+    let suppressNextClick = false;
+
+    bottomSheetEl.addEventListener(
+      "click",
+      (e) => {
+        if (!suppressNextClick) return;
+        suppressNextClick = false;
+        e.preventDefault();
+        e.stopPropagation();
+      },
+      true
+    );
+
+    function onSheetPointerDown(e) {
+      if (!dom.sheetBackdrop.classList.contains("is-visible")) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+
+      const target = e.target;
+      if (!target || typeof target.closest !== "function") return;
+      if (target.closest("input, textarea, select, .sheet-close-btn")) return;
+
+      const fromHeaderOrHandle = Boolean(target.closest(".sheet-handle, .sheet-header"));
+      if (!fromHeaderOrHandle && bottomSheetEl.scrollTop > 0) return;
+
+      sheetDrag = {
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        lastY: e.clientY,
+        lastTime: performance.now(),
+        startTime: performance.now(),
+        fromHeaderOrHandle,
+        dragging: false
+      };
+
+      window.addEventListener("pointermove", onSheetPointerMove, { passive: false });
+      window.addEventListener("pointerup", onSheetPointerEnd);
+      window.addEventListener("pointercancel", onSheetPointerEnd);
+    }
+
+    function onSheetPointerMove(e) {
+      if (!sheetDrag || e.pointerId !== sheetDrag.pointerId) return;
+
+      const dx = e.clientX - sheetDrag.startX;
+      const dy = e.clientY - sheetDrag.startY;
+
+      if (!sheetDrag.dragging) {
+        if (dy < 6) {
+          if (dy < -10) {
+            cleanupSheetDrag();
+          }
+          return;
+        }
+        if (Math.abs(dx) > Math.abs(dy) * 1.2) {
+          cleanupSheetDrag();
+          return;
+        }
+        if (!sheetDrag.fromHeaderOrHandle && bottomSheetEl.scrollTop > 0) {
+          cleanupSheetDrag();
+          return;
+        }
+        sheetDrag.dragging = true;
+        bottomSheetEl.classList.add("is-sheet-dragging");
+        dom.sheetBackdrop.classList.add("is-sheet-dragging");
+      }
+
+      e.preventDefault();
+      const clampedDy = Math.max(0, dy);
+      const sheetHeight = Math.max(180, bottomSheetEl.offsetHeight || 320);
+      const opacity = Math.max(0.25, 1 - (clampedDy / sheetHeight) * 0.85);
+
+      bottomSheetEl.style.transform = `translate3d(0, ${clampedDy}px, 0)`;
+      dom.sheetBackdrop.style.opacity = String(opacity);
+
+      sheetDrag.lastY = e.clientY;
+      sheetDrag.lastTime = performance.now();
+    }
+
+    function cleanupSheetDrag() {
+      window.removeEventListener("pointermove", onSheetPointerMove);
+      window.removeEventListener("pointerup", onSheetPointerEnd);
+      window.removeEventListener("pointercancel", onSheetPointerEnd);
+      sheetDrag = null;
+    }
+
+    function onSheetPointerEnd(e) {
+      if (!sheetDrag || e.pointerId !== sheetDrag.pointerId) return;
+
+      const drag = sheetDrag;
+      cleanupSheetDrag();
+
+      if (!drag.dragging) return;
+
+      suppressNextClick = true;
+      setTimeout(() => {
+        suppressNextClick = false;
+      }, 120);
+
+      const dy = Math.max(0, e.clientY - drag.startY);
+      const dt = Math.max(1, performance.now() - drag.startTime);
+      const velocity = dy / dt;
+      const shouldDismiss = dy > 96 || (dy > 42 && velocity > 0.45);
+
+      if (shouldDismiss) {
+        ui.haptic(6);
+        closeSheet();
+      } else {
+        resetSheetDragStyles();
+      }
+    }
+
+    bottomSheetEl.addEventListener("pointerdown", onSheetPointerDown, { passive: true });
+  }
+
+  initSheetSwipeToDismiss();
 
   function buildActionButton(label, iconPaths, isDanger, onClick) {
     const btn = document.createElement("button");

@@ -9,10 +9,15 @@
   opacity: 0;
   pointer-events: none;
   overscroll-behavior: contain;
+  touch-action: none;
   transition: opacity 220ms ease;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+}
+
+.overlay-backdrop.is-sheet-dragging {
+  transition: none;
 }
 
 .overlay-backdrop.is-visible {
@@ -35,6 +40,16 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scrollbar-width: none;
+}
+
+.bottom-sheet::-webkit-scrollbar {
+  display: none;
+}
+
+.bottom-sheet.is-sheet-dragging {
+  transition: none !important;
 }
 
 .overlay-backdrop.is-visible .bottom-sheet {
@@ -47,6 +62,7 @@
   border-radius: 99px;
   background: #D6D0C7;
   margin: 0 auto 14px;
+  touch-action: none;
 }
 
 .sheet-header {
@@ -57,6 +73,7 @@
   padding-bottom: 14px;
   border-bottom: 1px solid #F0ECE6;
   margin-bottom: 14px;
+  touch-action: none;
 }
 
 .sheet-badge {
@@ -94,9 +111,11 @@
   transition: background-color 150ms ease, color 150ms ease, transform 110ms ease;
 }
 
-.sheet-close-btn:hover {
-  background: var(--surface-pill);
-  color: var(--text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .sheet-close-btn:hover {
+    background: var(--surface-pill);
+    color: var(--text-primary);
+  }
 }
 
 .sheet-close-btn:active {
@@ -125,9 +144,11 @@
   transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease;
 }
 
-.sheet-action-btn:hover {
-  background: var(--surface-pill);
-  border-color: var(--border-subtle);
+@media (hover: hover) and (pointer: fine) {
+  .sheet-action-btn:hover {
+    background: var(--surface-pill);
+    border-color: var(--border-subtle);
+  }
 }
 
 .sheet-action-btn:active {
@@ -139,8 +160,10 @@
   color: var(--danger);
 }
 
-.sheet-action-btn.is-danger:hover {
-  border-color: var(--danger-border);
+@media (hover: hover) and (pointer: fine) {
+  .sheet-action-btn.is-danger:hover {
+    border-color: var(--danger-border);
+  }
 }
 
 .sheet-action-icon {
@@ -180,7 +203,7 @@
   border-radius: 16px;
   border: 1px solid var(--border-strong);
   background: var(--surface-subtle);
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--text-primary);
   line-height: 1.45;
   transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
@@ -230,9 +253,11 @@
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 100ms ease;
 }
 
-.icon-choice-btn:hover {
-  background: var(--surface-pill);
-  color: var(--text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .icon-choice-btn:hover {
+    background: var(--surface-pill);
+    color: var(--text-primary);
+  }
 }
 
 .icon-choice-btn:active {
@@ -262,8 +287,10 @@
   transition: transform 120ms ease, border-color 140ms ease;
 }
 
-.tone-swatch-btn:hover {
-  transform: scale(1.08);
+@media (hover: hover) and (pointer: fine) {
+  .tone-swatch-btn:hover {
+    transform: scale(1.08);
+  }
 }
 
 .tone-swatch-btn:active {
@@ -307,8 +334,10 @@
   transition: background-color 150ms ease, transform 110ms ease;
 }
 
-.btn-secondary:hover {
-  background: var(--border-subtle);
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover {
+    background: var(--border-subtle);
+  }
 }
 
 .btn-secondary:active {
@@ -326,8 +355,10 @@
   transition: background-color 150ms ease, transform 100ms ease;
 }
 
-.btn-save:hover {
-  background: var(--accent-dark-hover);
+@media (hover: hover) and (pointer: fine) {
+  .btn-save:hover {
+    background: var(--accent-dark-hover);
+  }
 }
 
 .btn-save:active {
@@ -345,8 +376,10 @@
   transition: filter 150ms ease, transform 100ms ease;
 }
 
-.btn-danger-solid:hover {
-  filter: brightness(0.93);
+@media (hover: hover) and (pointer: fine) {
+  .btn-danger-solid:hover {
+    filter: brightness(0.93);
+  }
 }
 
 .btn-danger-solid:active {
@@ -374,6 +407,7 @@
   opacity: 0;
   pointer-events: none;
   overscroll-behavior: contain;
+  touch-action: none;
   transition: opacity 200ms ease;
   display: flex;
   align-items: center;

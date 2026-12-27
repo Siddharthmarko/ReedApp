@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#F7F6F3" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="My Principles" />
+  <meta name="format-detection" content="telephone=no, date=no, email=no, address=no" />
+  <meta name="msapplication-tap-highlight" content="no" />
   <meta name="description" content="My Principles — An offline-first, local-storage-backed 3-layer personal principles accordion." />
   <title>My Principles</title>
   <link rel="manifest" href="manifest.webmanifest" />
@@ -157,12 +159,13 @@
           <span class="utility-title">Offline Storage Utilities</span>
         </div>
         <div class="utility-actions">
-          <button id="exportBtnFooter" class="utility-btn" type="button" aria-label="Backup / Export Data" title="Backup / Export Data">
+          <button id="exportBtnFooter" class="utility-btn" type="button" aria-label="Backup / Export JSON" title="Backup / Export JSON">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
-            <span class="utility-btn-label"><span class="label-full">Backup / </span>Export<span class="label-full"> Data</span></span>
+            <span class="utility-btn-label"><span class="label-full">Backup / </span>Export<span class="label-full"> JSON</span></span>
           </button>
           <button id="resetBtnFooter" class="utility-btn is-danger" type="button" aria-label="Reset to Defaults" title="Reset to Defaults">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -192,11 +195,11 @@
             <path d="m21 21-4.3-4.3"></path>
           </svg>
         </button>
-        <button id="dockExportBtn" class="dock-icon-btn" type="button" aria-label="Export data to clipboard" title="Backup / Export Data">
+        <button id="dockExportBtn" class="dock-icon-btn" type="button" aria-label="Export principles as JSON file" title="Export JSON">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="17 8 12 3 7 8"></polyline>
-            <line x1="12" y1="3" x2="12" y2="15"></line>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
         </button>
         <button id="dockReaderBtn" class="dock-icon-btn" type="button" aria-label="Open Bilingual Reader" title="Bilingual Reader">
@@ -257,7 +260,7 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polyline points="20 6 9 17 4 12"></polyline>
     </svg>
-    <span id="toastMessage">Copied to clipboard</span>
+    <span id="toastMessage">Exported JSON file</span>
   </div>
 
   <!-- Bilingual Sketchbook Reader Overlay (Auto on mobile landscape + manual toggle) -->

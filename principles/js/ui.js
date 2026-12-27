@@ -81,6 +81,13 @@
     }, 2500);
   }
 
+  function haptic(ms = 8) {
+    if (typeof navigator === "undefined" || typeof navigator.vibrate !== "function") return;
+    try {
+      navigator.vibrate(ms);
+    } catch (err) {}
+  }
+
   function persistPrinciples(showSavedFlash = true) {
     try {
       App.data.savePrinciples(state.principles);
@@ -294,6 +301,7 @@
     pluralize,
     flashSavedIndicator,
     showToast,
+    haptic,
     appendHighlightedText,
     createSvgIcon,
     createDotsIcon,

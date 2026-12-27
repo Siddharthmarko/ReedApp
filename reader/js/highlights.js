@@ -7,6 +7,23 @@
 
   let pendingDeleteHighlightId = null;
   let pendingDeleteHighlightTimer = null;
+  let recentSelection = null;
+  let recentSelectionAt = 0;
+  let lastSavedAt = 0;
+
+  function clearRecentSelection() {
+    recentSelection = null;
+    recentSelectionAt = 0;
+  }
+
+  function getRecentSelection() {
+    if (!recentSelection) return null;
+    if (Date.now() - recentSelectionAt > 1200) {
+      clearRecentSelection();
+      return null;
+    }
+    return recentSelection;
+  }
 
   function setLibraryTab(tab) {
     state.activeLibraryTab = tab === "highlights" ? "highlights" : "transcripts";
@@ -229,32 +246,34 @@
       });
   }
 
+  function resolveHighlightInText(hl, itemText) {
+    if (
+      typeof hl.start === "number" &&
+      typeof hl.end === "number" &&
+      hl.start >= 0 &&
+      hl.end > hl.start &&
+      hl.end <= itemText.length &&
+      itemText.slice(hl.start, hl.end) === hl.text
+    ) {
+      return hl;
+    }
+    const fallbackIdx = hl.text ? itemText.indexOf(hl.text) : -1;
+    if (fallbackIdx !== -1) {
+      return Object.assign({}, hl, {
+        start: fallbackIdx,
+        end: fallbackIdx + hl.text.length
+      });
+    }
+    return null;
+  }
+
   function getHighlightsForCurrentSentence() {
     if (!state.pairs || state.pairs.length === 0) return [];
     const curSentenceNum = state.currentIndex + 1;
     const itemText = state.pairs[state.currentIndex].en || "";
     return state.highlightsList
       .filter((hl) => hl.transcriptId === state.activeTranscriptId && hl.sentenceNumber === curSentenceNum)
-      .map((hl) => {
-        if (
-          typeof hl.start === "number" &&
-          typeof hl.end === "number" &&
-          hl.start >= 0 &&
-          hl.end > hl.start &&
-          hl.end <= itemText.length &&
-          itemText.slice(hl.start, hl.end) === hl.text
-        ) {
-          return hl;
-        }
-        const fallbackIdx = hl.text ? itemText.indexOf(hl.text) : -1;
-        if (fallbackIdx !== -1) {
-          return Object.assign({}, hl, {
-            start: fallbackIdx,
-            end: fallbackIdx + hl.text.length
-          });
-        }
-        return null;
-      })
+      .map((hl) => resolveHighlightInText(hl, itemText))
       .filter(Boolean);
   }
 
@@ -357,18 +376,36 @@
     if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null;
 
     const range = sel.getRangeAt(0);
-    if (!el.contains(range.startContainer) || !el.contains(range.endContainer)) {
+    const elRange = document.createRange();
+    elRange.selectNodeContents(el);
+
+    let clamped;
+    try {
+      clamped = range.cloneRange();
+      // If mobile browser anchored a triple-tap or line-end selection on the parent card,
+      // clamp the range to el instead of rejecting it.
+      if (clamped.compareBoundaryPoints(Range.START_TO_END, elRange) <= 0) return null;
+      if (clamped.compareBoundaryPoints(Range.END_TO_START, elRange) >= 0) return null;
+      if (clamped.compareBoundaryPoints(Range.START_TO_START, elRange) < 0) {
+        clamped.setStart(elRange.startContainer, elRange.startOffset);
+      }
+      if (clamped.compareBoundaryPoints(Range.END_TO_END, elRange) > 0) {
+        clamped.setEnd(elRange.endContainer, elRange.endOffset);
+      }
+    } catch (err) {
       return null;
     }
 
+    if (clamped.collapsed) return null;
+
     const preStart = document.createRange();
     preStart.selectNodeContents(el);
-    preStart.setEnd(range.startContainer, range.startOffset);
+    preStart.setEnd(clamped.startContainer, clamped.startOffset);
     let start = preStart.toString().length;
 
     const preEnd = document.createRange();
     preEnd.selectNodeContents(el);
-    preEnd.setEnd(range.endContainer, range.endOffset);
+    preEnd.setEnd(clamped.endContainer, clamped.endOffset);
     let end = preEnd.toString().length;
 
     if (end < start) {
@@ -394,32 +431,75 @@
   function saveHighlight(data) {
     if (!data || !data.text) return;
 
-    const isDuplicate = state.highlightsList.some(
-      (hl) =>
-        hl.transcriptId === data.transcriptId &&
-        hl.sentenceNumber === data.sentenceNumber &&
-        hl.start === data.start &&
-        hl.end === data.end
-    );
+    const pairIdx =
+      typeof data.sentenceIndex === "number" ? data.sentenceIndex : data.sentenceNumber - 1;
+    const sentenceText =
+      state.pairs && state.pairs[pairIdx] ? state.pairs[pairIdx].en || "" : "";
 
-    if (isDuplicate) {
-      utils.showReaderToast("Already highlighted");
-      return;
+    const overlapping = state.highlightsList
+      .filter(
+        (hl) =>
+          hl.transcriptId === data.transcriptId &&
+          hl.sentenceNumber === data.sentenceNumber
+      )
+      .map((hl) => {
+        const resolved = sentenceText ? resolveHighlightInText(hl, sentenceText) : hl;
+        if (!resolved || typeof resolved.start !== "number" || typeof resolved.end !== "number") {
+          return null;
+        }
+        return { original: hl, start: resolved.start, end: resolved.end };
+      })
+      .filter((entry) => entry && entry.start < data.end && entry.end > data.start);
+
+    const isUpdate = overlapping.length > 0;
+    let mergedStart = data.start;
+    let mergedEnd = data.end;
+
+    if (isUpdate) {
+      mergedStart = Math.min(data.start, ...overlapping.map((entry) => entry.start));
+      mergedEnd = Math.max(data.end, ...overlapping.map((entry) => entry.end));
+
+      // If one existing highlight already covers the entire selection, skip duplicate save.
+      if (
+        overlapping.length === 1 &&
+        overlapping[0].start === mergedStart &&
+        overlapping[0].end === mergedEnd
+      ) {
+        utils.showReaderToast("Already highlighted");
+        return;
+      }
     }
 
+    const mergedText =
+      sentenceText && mergedEnd <= sentenceText.length
+        ? sentenceText.slice(mergedStart, mergedEnd)
+        : data.text;
+
+    const primaryExisting = isUpdate ? overlapping[0].original : null;
+    const extraIds = isUpdate ? overlapping.slice(1).map((entry) => entry.original.id) : [];
+
     const record = {
-      id: utils.generateHighlightId(),
+      id: primaryExisting ? primaryExisting.id : utils.generateHighlightId(),
       transcriptId: data.transcriptId,
-      transcriptTitle: data.transcriptTitle || "Untitled",
+      transcriptTitle: data.transcriptTitle || (primaryExisting && primaryExisting.transcriptTitle) || "Untitled",
       sentenceNumber: data.sentenceNumber,
-      text: data.text,
-      start: data.start,
-      end: data.end,
+      text: mergedText,
+      start: mergedStart,
+      end: mergedEnd,
       createdAt: Date.now()
     };
 
+    const removeSet = new Set(extraIds);
+    if (primaryExisting) removeSet.add(primaryExisting.id);
+
     const afterSave = () => {
-      state.highlightsList.unshift(record);
+      if (state.activePopoverHighlightId && removeSet.has(state.activePopoverHighlightId)) {
+        hideHighlightPopover();
+      }
+      state.highlightsList = [
+        record,
+        ...state.highlightsList.filter((hl) => !removeSet.has(hl.id))
+      ];
       renderHighlightsList();
       if (
         state.isOpen &&
@@ -430,7 +510,7 @@
         renderEnglishTextWithHighlights();
       }
       const preview = record.text.length > 26 ? `${record.text.slice(0, 26)}…` : record.text;
-      utils.showReaderToast(`Saved: "${preview}"`);
+      utils.showReaderToast(isUpdate ? `Updated: "${preview}"` : `Saved: "${preview}"`);
     };
 
     if (!state.dbReady) {
@@ -438,12 +518,27 @@
       return;
     }
 
-    db.putHighlight(record)
+    Promise.all([
+      db.putHighlight(record),
+      ...extraIds.map((id) => db.deleteHighlight(id))
+    ])
       .then(afterSave)
       .catch((err) => {
         utils.showReaderToast("Could not save highlight");
         console.error("Failed to save highlight:", err);
       });
+  }
+
+  function buildSelectionPayload(offsets) {
+    return {
+      transcriptId: state.activeTranscriptId,
+      transcriptTitle: state.activeTranscriptTitle || "Untitled",
+      sentenceNumber: state.currentIndex + 1,
+      sentenceIndex: state.currentIndex,
+      start: offsets.start,
+      end: offsets.end,
+      text: offsets.text
+    };
   }
 
   function onSelectionChange() {
@@ -452,40 +547,48 @@
     }
     const sel = window.getSelection ? window.getSelection() : null;
     if (!sel || sel.isCollapsed) {
+      // Keep recentSelection briefly: mobile browsers often collapse selection
+      // right BEFORE firing pointerdown/touchstart when tapping outside.
       state.pendingSelection = null;
       return;
     }
     const offsets = getSelectionOffsetsInElement(dom.enText);
     if (offsets) {
-      state.pendingSelection = {
-        transcriptId: state.activeTranscriptId,
-        transcriptTitle: state.activeTranscriptTitle || "Untitled",
-        sentenceNumber: state.currentIndex + 1,
-        sentenceIndex: state.currentIndex,
-        start: offsets.start,
-        end: offsets.end,
-        text: offsets.text
-      };
+      const payload = buildSelectionPayload(offsets);
+      state.pendingSelection = payload;
+      recentSelection = payload;
+      recentSelectionAt = Date.now();
     }
   }
 
   function onDocumentPointerDownCapture(e) {
     if (!state.isOpen || dom.readerShell.classList.contains("br-hidden")) return;
 
-    const target = e.target;
-    const insidePopover = Boolean(dom.hlPopover && dom.hlPopover.contains(target));
-    const insideMark = Boolean(target && target.closest && target.closest(".br-highlight-mark"));
+    const rawTarget = e.target;
+    const targetEl = rawTarget && rawTarget.nodeType === 1 ? rawTarget : rawTarget && rawTarget.parentElement;
+    const insidePopover = Boolean(dom.hlPopover && targetEl && dom.hlPopover.contains(targetEl));
+    const insideMark = Boolean(targetEl && typeof targetEl.closest === "function" && targetEl.closest(".br-highlight-mark"));
 
     if (state.activePopoverHighlightId && !insidePopover && !insideMark) {
       hideHighlightPopover();
     }
 
-    if (!state.pendingSelection) return;
-    if (dom.enText && dom.enText.contains(target)) return;
+    // Tapping inside the English text card means the user is adjusting or canceling selection.
+    if (dom.enText && targetEl && dom.enText.contains(targetEl)) {
+      clearRecentSelection();
+      return;
+    }
     if (insidePopover) return;
 
-    const toSave = state.pendingSelection;
+    // Guard against duplicate touchstart + pointerdown firing for the same tap.
+    if (Date.now() - lastSavedAt < 250) return;
+
+    const liveOffsets = state.viewMode !== "hi" ? getSelectionOffsetsInElement(dom.enText) : null;
+    const toSave = (liveOffsets ? buildSelectionPayload(liveOffsets) : null) || state.pendingSelection || getRecentSelection();
+    if (!toSave) return;
+
     state.pendingSelection = null;
+    clearRecentSelection();
 
     if (
       toSave.transcriptId !== state.activeTranscriptId ||
@@ -494,12 +597,18 @@
       return;
     }
 
-    try {
-      const sel = window.getSelection ? window.getSelection() : null;
-      if (sel && !sel.isCollapsed) {
-        sel.removeAllRanges();
-      }
-    } catch (err) {}
+    lastSavedAt = Date.now();
+
+    const clearBrowserSelection = () => {
+      try {
+        const sel = window.getSelection ? window.getSelection() : null;
+        if (sel && !sel.isCollapsed) {
+          sel.removeAllRanges();
+        }
+      } catch (err) {}
+    };
+    clearBrowserSelection();
+    requestAnimationFrame(clearBrowserSelection);
 
     saveHighlight(toSave);
   }

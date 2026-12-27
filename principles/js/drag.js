@@ -106,6 +106,7 @@
     sourceEl.classList.add("is-drag-source");
 
     document.body.classList.add("is-dragging");
+    if (App.ui && App.ui.haptic) App.ui.haptic(10);
     activeDrag.prevScrollBehavior = document.documentElement.style.scrollBehavior;
     document.documentElement.style.scrollBehavior = "auto";
 
@@ -203,6 +204,7 @@
     activeDrag = null;
 
     if (changed) {
+      if (App.ui && App.ui.haptic) App.ui.haptic(6);
       App.persistPrinciples();
       App.accordion.render();
     }
